@@ -1,0 +1,22 @@
+{
+ "name": "Mis listas de streaming",
+ "short_name": "Mis listas",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b0a0c",
+ "theme_color": "#0b0a0c",
+ "lang": "es-AR",
+ "icons": [
+  {
+   "src": "icono-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
