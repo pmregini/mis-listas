@@ -405,6 +405,7 @@ n|81929201|Michael Jackson: El veredicto|2026|3e|KO||||
 n|81930855|Olivia Rodrigo: GUTS World Tour|2024|104|U||||32
 n|81936724|Nonnas|2025|114|CDV||||35
 n|81947561|Más allá de la sociedad|2026|mini|OH|ES|||
+n|81987029|Felicidades|2026||C|AR|||
 n|82004845|La galerista|2026||C||||
 n|82054606|Las nuevas desventuras de Cliff Booth|2026||CDT||||
 n|82068293|Monstruo: La historia de Lizzie Borden|2026|8e|DXKH||||

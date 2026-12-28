@@ -19,20 +19,25 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 </style></head><body>
 <style>
 nav{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;gap:6px;padding:10px var(--gut);background:linear-gradient(#0b0a0ce6,#0b0a0c00)}
-nav button{height:44px;padding:0 14px;border-radius:22px;font-weight:600;color:#ffffffc9;white-space:nowrap}
+nav{overflow-x:auto}nav button{flex:none;height:44px;padding:0 14px;border-radius:22px;font-weight:600;color:#ffffffc9;white-space:nowrap}
 nav button[aria-current=true]{background:#ffffff26;color:#fff}
 nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
-#hero{position:relative;min-height:min(64vh,560px);display:flex;align-items:end;padding:90px var(--gut) 26px;overflow:hidden;isolation:isolate}
-#hart{position:absolute;inset:0 0 0 auto;width:min(100%,900px);z-index:-2;-webkit-mask:linear-gradient(90deg,#0000,#000 55%);mask:linear-gradient(90deg,#0000,#000 55%)}#hart svg,#hart img{width:100%;height:100%;object-fit:cover;display:block}
-#hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg),#0b0a0c00 62%),linear-gradient(90deg,var(--bg) 8%,#0b0a0cb0 45%,#0b0a0c30)}
-#hero>div:last-child{max-width:720px}
+#hero{position:relative;height:min(74vh,680px);min-height:470px;overflow:hidden;isolation:isolate}
+#hart{position:absolute;inset:0;z-index:-2}#hart>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:fd .6s}@keyframes fd{from{opacity:0}}
+#hart .flat{background:linear-gradient(100deg,var(--c0),var(--c1))}#hart .flat span{position:absolute;right:max(var(--gut),7vw);top:84px;height:calc(100% - 190px);aspect-ratio:2/3;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0009}#hart .flat svg{width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 1%,#0b0a0c00 48%),linear-gradient(90deg,#0b0a0ce8,#0b0a0c80 38%,#0b0a0c00 68%)}
+#hin{position:absolute;left:var(--gut);bottom:34px;width:min(620px,100% - 2*var(--gut))}
+#hs{margin:0 0 16px;font-size:16px;line-height:1.45;color:#ffffffd9;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#hs:empty{display:none}
+#dots{position:absolute;right:var(--gut);bottom:34px;display:flex;gap:8px}#dots button{width:46px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;padding:0;opacity:.55;position:relative}#dots button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px #fff}#dots svg,#dots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seg{display:inline-flex;margin-left:16px;border-radius:20px;background:var(--up)}.seg button{height:40px;padding:0 15px;border-radius:20px;color:var(--dim)}.seg button[aria-pressed=true]{background:#fff;color:#111}.rh>span{display:flex;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){#dots{display:none}#hart .flat span{right:auto;left:50%;transform:translateX(-50%);height:52%}#hero::after{background:linear-gradient(0deg,var(--bg) 22%,#0b0a0c00 85%)}}
 #hero h1{margin:0 0 8px;font-size:clamp(34px,6.4vw,68px);line-height:.98;font-weight:850;font-stretch:78%;text-wrap:balance}
 .meta{color:#ffffffd6;margin:0 0 16px}.meta b{color:#fff}.star{color:#ffd24a;font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 </style>
-<nav aria-label="Secciones"><button id="nh" aria-current="true">Inicio</button><button id="ne">Explorar</button><button id="ns" hidden>Ajustes</button><button id="nr" class="r">Elegí por mí</button></nav>
+<nav aria-label="Secciones"><button id="nh" aria-current="true">Inicio</button><button id="ne">Explorar</button><button id="nu" hidden>Actualizar</button><button id="ns" hidden>Ajustes</button><button id="nr" class="r">Elegí por mí</button></nav>
 <main id="home">
-<section id="hero" aria-label="Destacado"><div id="hart"></div><div><h1 id="ht">Mis listas</h1><p class="meta" id="hm"></p><div class="acts" id="ha"></div></div></section>
+<section id="hero" aria-label="Destacado"><div id="hart"></div><div id="hin"><h1 id="ht">Mis listas</h1><p class="meta" id="hm"></p><p id="hs"></p><div class="acts" id="ha"></div></div><div id="dots" role="group" aria-label="Destacados"></div></section>
 <style>
 .row{margin:0 0 26px}.row h2{margin:0;font-size:20px;font-weight:700}
 .rh{display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut)}.rh button{height:44px;color:var(--dim);font-weight:600;padding:0 6px}
@@ -66,7 +71,7 @@ nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
 <select id="ti" aria-label="Tipo"><option value="">Películas y series</option><option value="p">Películas</option><option value="k">Películas de hasta 95 min</option><option value="s">Series</option><option value="c">Series cortas</option><option value="w">Empezadas</option></select>
 <select id="di" aria-label="Disponibilidad"><option value="">Incluido y pago</option><option value="i">Solo incluido</option><option value="$">Pago aparte</option></select>
 <select id="co" aria-label="Origen"><option value="">Cualquier origen</option></select>
-<select id="or" aria-label="Orden"><option value="y">Más nuevas</option><option value="im">Puntaje IMDb</option><option value="t">Título</option><option value="o">Más viejas</option></select></div>
+<select id="or" aria-label="Orden"><option value="y">Más nuevas</option><option value="im">Mejor puntaje</option><option value="t">Título</option><option value="o">Más viejas</option></select></div>
 <div id="cnt"><span id="n" aria-live="polite"></span><button id="cl">Limpiar</button></div>
 <div id="grid"></div><button id="more" class="btn">Mostrar más</button></main>
 <style>
@@ -76,11 +81,37 @@ nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
 #box .in{padding:26px 24px;align-self:center}#box h2{margin:0 0 8px;font-size:34px;line-height:1.02;font-weight:850;font-stretch:80%}
 #box .x{position:absolute;top:10px;right:10px;z-index:3}
 @media(max-width:560px){#box{grid-template-columns:1fr}#box .po{min-height:0;height:190px}}
+#upd textarea{width:100%;height:90px;border-radius:10px;border:1px solid #ffffff2b;background:#0b0a0c;padding:10px;font:14px monospace;color:inherit}#upd ol{padding-left:20px;margin:0 0 14px}#upd li{margin:0 0 8px}#upd .links{display:flex;flex-wrap:wrap;gap:4px 14px}#upd a{color:#9ec5ff}#upd .btn{color:#fff}#upd .btn.go{color:#111}#upd details{margin:8px 0}#upd summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}#upd label{display:flex;gap:10px;align-items:center;min-height:44px}
 #set label{display:block;margin:14px 0 4px;color:var(--dim)}#set input{width:100%;height:46px;border-radius:10px;border:1px solid #ffffff2b;background:#0b0a0c;padding:0 12px;font-size:16px}
 footer{padding:10px var(--gut) 40px;color:var(--dim);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}
 </style>
 <div id="dlg" role="dialog" aria-modal="true" hidden><div id="box"></div></div>
-<footer><p id="fd"></p><p>Sin clave de TMDB, los pósters son dibujos propios. El puntaje de IMDb sale de Prime Video, la única que lo informa. El botón IMDb busca el título ahí. En series, el año es el de la última temporada (en Apple TV y Prime, el de la que guardaste).</p><p id="tm" hidden>Imágenes de TMDB. Esta app usa la API de TMDB, pero TMDB no la respalda ni la certifica.</p></footer>
+<footer><p id="fd"></p><p>Sin clave de TMDB, los pósters son dibujos propios. El puntaje es de IMDb en los de Prime Video, la única que lo informa, y de TMDB en el resto si hay clave. El botón IMDb busca el título ahí. En series, el año es el de la última temporada (en Apple TV y Prime, el de la que guardaste).</p><p id="pr" hidden></p><p id="tm" hidden>Imágenes de TMDB. Esta app usa la API de TMDB, pero TMDB no la respalda ni la certifica.</p></footer>
+<script id="col" type="text/plain">(async()=>{const H=location.hostname,Q=(s,r=document)=>[...r.querySelectorAll(s)],Z=ms=>new Promise(r=>setTimeout(r,ms)),M=new Map();
+document.getElementById('mislistas')?.remove();const b=document.createElement('div');b.id='mislistas';b.style.cssText='position:fixed;z-index:2147483647;right:20px;bottom:20px;max-width:340px;background:#17151a;color:#fff;font:16px/1.4 Arial;padding:16px 20px;border-radius:14px;box-shadow:0 0 0 2px #ff4d5e';document.body.append(b);
+const say=t=>{b.textContent=t},go=u=>{say('Te llevo a tu lista. Cuando cargue, tocá el marcador otra vez.');setTimeout(()=>{location.href=u},1500)};
+const add=(i,t)=>{t=(t||'').replace(/[|\s]+/g,' ').trim();if(i&&t&&!M.has(i))M.set(i,t);say('Leyendo tu lista: '+M.size+' títulos. No cierres esta pestaña.')};
+const roll=async f=>{let k=0;const t=Date.now();scrollTo(0,0);while(k<7&&Date.now()-t<120000){f();const y=scrollY,n=M.size;scrollBy(0,500);await Z(400);k=scrollY===y&&M.size===n?k+1:0}f()};
+let p='';try{
+if(/netflix\.com$/.test(H)){if(!/my-list/.test(location.pathname))return go('/browse/my-list');p='n';
+const s=Q('h2').find(x=>/^(Mi lista|My List)$/i.test(x.textContent.trim()))?.closest('section,[role=region]');if(!s){say('No encuentro la fila Mi lista. Esperá a que cargue la página y probá de nuevo.');return}
+let k=0;const t=Date.now();while(k<9&&Date.now()-t<360000){const n=M.size;for(const a of Q('a[href*="jbv="]',s))add(a.href.match(/jbv=(\d+)/)[1],a.getAttribute('aria-label')||a.innerText);k=M.size===n?k+1:0;const x=Q('button[data-uia="carousel-hawkins-right-button"]',s)[0]||Q('button',s).pop();if(!x)break;x.click();await Z(650)}
+}else if(/primevideo\.com$/.test(H)){if(!/watchlist/.test(location.pathname))return go('/mystuff/watchlist');p='p';
+await roll(()=>{for(const a of Q('a[href*="/detail/"]'))add(a.pathname.match(/detail\/([A-Z0-9]{20,})/)?.[1],a.getAttribute('aria-label')||a.innerText)})
+}else if(/disneyplus\.com$/.test(H)){if(!/watchlist/.test(location.pathname))return go('/es-419/browse/watchlist');p='d';
+Q('[role=tab]').find(x=>/pel[ií]culas y series|movies/i.test(x.textContent))?.click();await Z(1500);
+await roll(()=>{for(const a of Q('main a[href*="entity-"]'))add(a.href.match(/entity-([\w-]+)/)[1],a.querySelector('img')?.alt)})
+}else if(/tv\.apple\.com$/.test(H)){if(!/watchlist/i.test(location.pathname))return go('/us/collection/watchlist/uts.col.Watchlist');p='a';
+for(let i=0;i<8;i++){for(const a of Q('main a[href*="/movie/"],main a[href*="/show/"]'))add(a.pathname.match(/(?:movie|show)\/.+$/)[0],a.getAttribute('aria-label')||a.innerText||a.querySelector('img')?.alt);for(const e of Q('*'))if(e.scrollHeight>e.clientHeight+100&&/auto|scroll/.test(getComputedStyle(e).overflowY))e.scrollTop+=700;await Z(500)}
+}else if(/hbomax\.com$/.test(H)){if(!/my-stuff/.test(location.pathname))return go('/my-stuff');p='h';
+await roll(()=>{for(const a of Q('[role=tabpanel] a[href*="/movie/"],[role=tabpanel] a[href*="/show/"]'))add(a.pathname.match(/(?:movie|show)\/[\w-]+/)[0],a.querySelector('p')?.textContent)})
+}else{say('Abrí primero Netflix, Prime Video, Disney+, Apple TV o HBO Max con tu perfil.');return}
+if(!M.size){say('No encontré títulos. Revisá que estés en tu perfil y que la lista haya cargado.');return}
+const out='MISLISTAS|'+p+'|'+M.size+'\n'+[...M].map(x=>x.join('|')).join('\n');window.__mislistas=out;
+b.textContent='Listo: '+M.size+' títulos. ';const c=document.createElement('button');c.textContent='Copiar lista';c.style.cssText='display:block;margin-top:10px;height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#111;font:700 16px Arial;cursor:pointer';
+c.onclick=async()=>{try{await navigator.clipboard.writeText(out)}catch(e){const t=document.createElement('textarea');t.value=out;document.body.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copiada. Volvé a Mis listas y tocá Pegar.'};b.append(c)
+}catch(e){say('Se cortó la lectura: '+(e.message||e))}})()
+</script>
 <script id="data" type="text/plain">n|686619|El último de los mohicanos|1992||ADMHB||||
 n|759396|Expreso de medianoche|1978||DV|GB|||
 n|60010875|Serpico|1973||DTKV||||
@@ -306,7 +337,6 @@ n|81087583|Cien años de soledad|2026|2t|DH|CO|||
 n|81094755|Sophie: Un asesinato en West Cork|2021|mini|KO|GB|||
 n|81095069|Medicina letal|2023|mini|D||||
 n|81095387|El Reino|2023|2t|D|AR|||s
-n|81098494|Misión de rescate 2|2023|123|A||||89
 n|81108061|Bosque adentro|2020|6e|DTKI|PL|||s
 n|81112336|El club de la medianoche|2022|10e|DXIJ||||s
 n|81113742|Clark|2022|mini|CDTKV|SE|||
@@ -358,8 +388,6 @@ n|81289581|Quédate cerca|2021|mini|DTKI|GB|||s
 n|81292539|Sé dócil: Oración y obediencia|2022|mini|KO||||
 n|81298614|Conversaciones con asesinos: Las cintas de John Wayne Gacy|2022|3e|KO||||s
 n|81301595|El astronauta|2024||ADS||||
-n|81305096|Familia revuelta|2023|105|CF||||89
-n|81305952|La mujer de la casa de enfrente de la chica en la ventana|2022|mini|CDI||||s
 n|81306170|El cuerpo en llamas|2023|8e|DTKIV|ES|||
 n|81307163|MH370: El avión que desapareció|2023|3e|O|GB|||s
 n|81317320|Ruido de fondo|2022||CD||||
@@ -392,7 +420,6 @@ n|81478080|Entrevías|2024|4t|D|ES|||
 n|81478910|La hija oscura|2021||D||||
 n|81483306|Tin & Tina|2023||TX|ES|||
 n|81483318|Una nueva jugada|2026|2t|CP||||
-n|81483977|La masacre de Texas|2022|83|X||||89
 n|81484069|A través de mi ventana 3: A través de tu mirada|2024||MJ|ES|||
 n|81486332|Heartland|2026|113|DTUI||||
 n|81488262|Elige o muere|2022||TX|GB|||
@@ -478,7 +505,6 @@ n|81759464|Asesinato para principiantes|2026|2t|DTKIJ|GB|||s
 n|81764371|Gente que conocemos en vacaciones|2026||CM||||
 n|81764466|Matt Rife: Lucid - A Crowd Work Special|2024|54|C||||25
 n|81766198|Los festivos caballeros|2024||CMN||||
-n|81768525|Máquina de guerra|2026|109|ASB||||89
 n|81769165|Entre las llamas: La hija perdida|2024|2e|KO||||
 n|81776703|Guerra civil|2024||DT||||
 n|81780623|TYSON|2026|mini|OP||||
@@ -581,6 +607,10 @@ n|81674327|Papás a la antigua|2023||C||||
 n|81699152|Manual para señoritas|2025|8e|CDMH|ES|||
 n|81727408|Problemas...|2024||ACK|SE|||
 n|81749717|Las maldiciones|2025|mini|DT|AR|||
+n|80227160|Juegos locales|2020|8e|OP||||
+n|80994937|Beckett|2021||AT|IT|||
+n|81011660|Biohackers|2021|2t|DTS|DE|||
+n|81353946|El asesino de mi hija|2022|83|KO||||
 d|16ad5664-1735-45d6-bbd4-b5bfb333fa57|La guerra de los últimos|2026|120|AS||||
 d|57f384c2-1aef-47fe-8186-a0caf2d20ef9|Traficantes|2023|6t|RO||||s
 d|63e190ea-0475-4945-a720-0bfc9d5b55ea|Me he hecho viral|2023|97|C||||
@@ -653,7 +683,6 @@ p|0K50UKMPUYMBHQJ4QVK6L0AICH|The Wrecking Crew|2026|124|AC||6.4|i|
 p|0J3OTXT8UOJYNZIXZD124RR3O3|Dangerous Animals|2025|98|TX||6.4|i|
 p|0QXKDU7TMYMKAP9XCXB5GM5FUE|The Better Sister|2025|s|DT||7.0|i|
 p|0JKKOQWF31AEB8SVLTZYJ5VXFI|Elevation|2024|87|AS||5.7|i|
-p|0IB8U8AXJCFJ4WDD830GESW8A5|War of the Worlds|2025|89|TS||2.4|i|89
 p|0QIL5S0RZBAN7ZBUXDOHJ6HQNL|Zombies: Sombras en el Bosque|2007|94|X||5.0|i|
 p|0K6Y1PYWXCWZ9Y0N15O0BXPJ06|The Calendar Killer|2025|94|DT||5.5|i|
 p|0NXJM3IHB295GTSRMBUTF5POVW|Message in a Bottle|2025|126|AC||6.2|i|
@@ -717,7 +746,6 @@ p|0PCPWTWDQTK4F7SI9TN6JLPS5M|Spiral: From the Book of Saw|2021|88|TX||5.2|c|
 p|0PR0RWY7TUL1O4TKSH1M1AFO28|The Dry|2022|112|DT||6.8|i|
 p|0S5PKYG1NNYNKNO3V9WVDCTSVY|Gold (2022)|2022|92|DT||5.4|i|
 p|0REVMD2ZQD2V9HE9DPSJ0204BG|The Unbearable Weight of Massive Talent|2022|99|AC||7.0|c|
-p|0FNGDX0ZN4Z4N22QQLWTZ4WHG7|Meet Cute|2022|89|CM||5.7|i|88
 p|0UAV85YRK9UTR6SRXQMLMAFXIS|Triangle of Sadness|2023|141|CD||7.2|i|
 p|0NZXSSZ3NEBMDRYCNMII68FUGF|Everything Everywhere All At Once|2022|133|AC||7.7|i|
 p|0T9T66NERYD9X0JZAOABMXIQDO|On a Wing and a Prayer|2023|97|DT||5.5|i|
@@ -891,11 +919,13 @@ p|0MJFK5BDOS4K13C3WBUIB7NY98|The Man in the High Castle|2015|s|DS||7.9|i|s</scri
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SRC='https://pmregini.github.io/mis-listas/catalogo.txt';
 const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const APP=window.Droid||null;if(APP)document.documentElement.classList.add('tv');
 const WEB=!APP&&(location.protocol=='file:'||/\.github\.io$|^localhost$/.test(location.hostname)),EXT=!!APP||WEB;
 const G={D:'Drama',T:'Suspenso',C:'Comedia',K:'Crimen',A:'Acción y aventura',X:'Terror',O:'Documental',S:'Ciencia ficción y fantasía',M:'Romance',I:'Misterio',J:'Adolescentes',P:'Deportes',V:'Hechos reales',H:'Época e historia',U:'Música',F:'Familiar',R:'Reality',N:'Navidad',B:'Bélicas'};
-const P={n:['Netflix','https://www.netflix.com/title/','#c8101c'],p:['Prime Video','https://www.primevideo.com/detail/','#0a6fd6'],d:['Disney+','https://www.disneyplus.com/es-419/browse/entity-','#0f3fb8'],a:['Apple TV','https://tv.apple.com/us/','#4a4a50'],h:['HBO Max','https://www.hbomax.com/movie/','#6b2bd9']};
+const P={n:['Netflix','https://www.netflix.com/title/','#c8101c'],p:['Prime Video','https://www.primevideo.com/detail/','#0a6fd6'],d:['Disney+','https://www.disneyplus.com/es-419/browse/entity-','#0f3fb8'],a:['Apple TV','https://tv.apple.com/us/','#4a4a50'],h:['HBO Max','https://www.hbomax.com/','#6b2bd9']};
+const url=d=>P[d.p][1]+(d.p=='h'&&!/\//.test(d.id)?'movie/':'')+d.id;
 const C={GB:'Reino Unido',ES:'España',AR:'Argentina',DE:'Alemania',FR:'Francia',MX:'México',SE:'Suecia',IT:'Italia',NO:'Noruega',BR:'Brasil',KR:'Corea',PL:'Polonia',AU:'Australia',DK:'Dinamarca',CO:'Colombia',CL:'Chile',IE:'Irlanda',IL:'Israel',BE:'Bélgica',PH:'Filipinas'};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hash=s=>{let x=7;for(const c of s)x=(x*31+c.codePointAt(0))%1000003;return x};
@@ -903,8 +933,8 @@ const okData=t=>/^[npdah]\|/.test(t||'')&&t.split('\n').length>20;
 const parse=t=>t.trim().split('\n').map(l=>{const[p,id,t,y,k,g,c,im,e,w]=l.split('|');if(!P[p]||!t)return null;
  const num=parseInt(k),mov=!k||/^\d+$/.test(k),u=k.slice(-1);
  const len=mov?(k?(num>=60?Math.floor(num/60)+' h ':'')+(num%60?num%60+' min':''):'Película'):k=='mini'?'Miniserie':k=='s'?'Serie':u=='t'?num+(num>1?' temporadas':' temporada'):u=='p'?num+' partes':num+' episodios';
- return{p,id,t,y:+y,g,c,mov,min:mov?num||0:0,len:len.trim(),im:+im||0,av:!e||e=='i'?'i':'$',ex:{r:'Alquiler o compra',b:'Canal aparte, alquiler o compra',c:'Necesita un canal aparte'}[e]||'',w,sh:k=='mini'||u=='e'&&num<=8,h:hash(id),s:norm(t)}}).filter(Boolean);
-const saved=APP&&LS.g('cat');let D=parse(okData(saved)?saved:$('data').textContent),by=new Map(D.map(d=>[d.p+d.id,d]));
+ return{raw:l,p,id,t,y:+y,g,c,mov,min:mov?num||0:0,len:len.trim(),im:+im||0,av:!e||e=='i'?'i':'$',ex:{r:'Alquiler o compra',b:'Canal aparte, alquiler o compra',c:'Necesita un canal aparte'}[e]||'',w,sh:k=='mini'||u=='e'&&num<=8,h:hash(id),s:norm(t)}}).filter(Boolean);
+const saved=EXT&&LS.g('cat');let D=parse(okData(saved)?saved:$('data').textContent),by=new Map(D.map(d=>[d.p+d.id,d]));
 
 /* Pósters dibujados: un motivo por género, colores y posición según el título */
 const PAL={X:[['#16060a','#7d0f1e','#ff5a4a'],['#0c1012','#2c4a45','#b9e0c8']],K:[['#14120e','#5a4a1e','#f0c34a'],['#101418','#394a5c','#dfe7ee']],T:[['#0d1518','#16505a','#6fe0d6'],['#17101c','#50306e','#d9a5ff']],C:[['#ff8a1f','#ffc93d','#fff1cf'],['#e8386d','#ff8fb0','#ffe3ec'],['#1f8f86','#5fd3b8','#eafff4']],D:[['#2a1a3a','#8a4a7a','#ffc2a0'],['#1c2740','#4b6a9c','#f2d9b8'],['#33211a','#a8593a','#ffd9ae']],S:[['#0a0b22','#3b2fa0','#7fe3ff'],['#081a1e','#0f6e7c','#e6ff8a']],A:[['#1d0c06','#c23a12','#ffc23a'],['#0e1a14','#2f7a4a','#f4e04a']],O:[['#101a22','#2f6f8a','#f4f0e4'],['#1e1a14','#8a6a3a','#f7e9cc']],M:[['#4a1030','#d8446e','#ffc7c2'],['#3a1a4a','#a85ac0','#ffd6e6']],P:[['#0f3a22','#2a9a55','#f6fff0'],['#10264a','#2f6fd0','#ffffff']],U:[['#1a0a2a','#a01ac0','#ffe14a'],['#2a0a14','#f0305a','#ffe9d0']],R:[['#0e3a44','#ff6f61','#ffe9c9']],F:[['#1c5aa8','#ffb52e','#fff6dc']],N:[['#0c3326','#b3202c','#fff3dc']]};
@@ -926,20 +956,33 @@ N:(c,r)=>`${Array.from({length:22},(_,i)=>`<circle cx="${(r*(i+3)*11)%200}" cy="
 const mot=d=>['N','X','U','P','S','M','C','A','O','K','T','F','R','D'].find(m=>d.g.includes(m))||'D';
 const art=d=>{const m=mot(d),pp=PAL[m],c=pp[d.h%pp.length];return`<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="300" fill="${c[0]}"/>${M[m](c,d.h%97)}</svg>`};
 
+const rate=d=>{if(d.im)return[d.im,'IMDb'];const r=tc[d.p+d.id];return r&&r.n>=40&&r.v?[r.v,'TMDB']:null},rt=d=>(rate(d)||[0])[0],num1=x=>x.toFixed(1).replace('.',',');
 const pct=d=>d.w=='s'?0:+d.w||0;
 const gen=d=>[...d.g].slice(0,3).map(x=>G[x]).join(', ');
 const imdb=d=>d.imid?'https://www.imdb.com/title/'+d.imid+'/':'https://www.imdb.com/find/?s=tt&q='+encodeURIComponent(d.t+(d.mov?' '+d.y:''));
-const poster=d=>`<span class="po">${art(d)}<strong${d.t.length>26?' class="l"':''}>${esc(d.t)}</strong><span class="pl" style="background:${P[d.p][2]}">${P[d.p][0]}</span>${d.im?`<span class="im">${d.im.toFixed(1).replace('.',',')}</span>`:''}${pct(d)?`<span class="bar"><i style="width:${pct(d)}%"></i></span>`:''}</span>`;
+const poster=d=>`<span class="po">${art(d)}<strong${d.t.length>26?' class="l"':''}>${esc(d.t)}</strong><span class="pl" style="background:${P[d.p][2]}">${P[d.p][0]}</span>${rate(d)?`<span class="im">${num1(rt(d))}</span>`:''}${pct(d)?`<span class="bar"><i style="width:${pct(d)}%"></i></span>`:''}</span>`;
 const card=d=>`<button class="card" data-k="${esc(d.p+d.id)}" aria-label="${esc(d.t)}, ${P[d.p][0]}">${poster(d)}<span class="sub">${d.w=='s'?'Empezada, ':pct(d)?'Vas '+pct(d)+'%, ':''}${d.y}, ${d.len}${d.av=='$'?', pago aparte':''}</span></button>`;
-const meta=d=>`<b>${P[d.p][0]}</b>, ${d.y}, ${d.len}${d.im?`, <span class="star">IMDb ${d.im.toFixed(1).replace('.',',')}</span>`:''}<br>${gen(d)}${d.c&&C[d.c]?', '+C[d.c]:''}${d.ex?'<br>'+d.ex:''}${pct(d)?'<br>Vas por el '+pct(d)+'%':d.w=='s'?'<br>La tenés empezada':''}`;
-const acts=d=>`<a class="btn go" target="_blank" rel="noopener" data-o="${esc(d.p)}" href="${esc(P[d.p][1]+d.id)}">Ver en ${P[d.p][0]}</a><a class="btn" target="_blank" rel="noopener" data-o="i" href="${esc(imdb(d))}">IMDb</a>`;
+const meta=d=>`<b>${P[d.p][0]}</b>, ${d.y}, ${d.len}${rate(d)?`, <span class="star">${rate(d)[1]} ${num1(rt(d))}</span>`:''}<br>${gen(d)}${d.c&&C[d.c]?', '+C[d.c]:''}${d.ex?'<br>'+d.ex:''}${pct(d)?'<br>Vas por el '+pct(d)+'%':d.w=='s'?'<br>La tenés empezada':''}`;
+const acts=d=>`<a class="btn go" target="_blank" rel="noopener" data-o="${esc(d.p)}" href="${esc(url(d))}">Ver en ${P[d.p][0]}</a><a class="btn" target="_blank" rel="noopener" data-o="i" href="${esc(imdb(d))}">IMDb</a>`;
 
 /* TMDB opcional (en la app de TV y en la web propia, con la clave de cada uno) */
-let key=EXT&&LS.g('tmdb')||'';let tc={};try{tc=JSON.parse(LS.g('tc')||'{}')}catch(e){}
-const pend=new Map();
+let key=EXT&&LS.g('tmdb')||'';let tc={};try{tc=JSON.parse(LS.g('tc2')||'{}')}catch(e){}
+const pend=new Map(),GEN={28:'A',12:'A',16:'F',35:'C',80:'K',99:'O',18:'D',10751:'F',14:'S',36:'H',27:'X',10402:'U',9648:'I',10749:'M',878:'S',53:'T',10752:'B',10759:'A',10762:'F',10764:'R',10765:'S',10767:'R',10768:'B'};
+const nk=s=>norm(s||'').replace(/&/g,'y').replace(/[^\p{L}\d]/gu,'');
+const score=(d,r,i)=>{const T=nk(d.t),N=[r.title,r.name,r.original_title,r.original_name].map(nk).filter(Boolean),yr=+(r.release_date||r.first_air_date||'').slice(0,4);
+ let s=N.includes(T)?3:N.some(n=>n.length>4&&T.length>4&&(n.includes(T)||T.includes(n)))?1.6:0;
+ if(yr&&d.y){const q=Math.abs(yr-d.y);s+=d.mov?(q==0?2:q==1?1.6:q==2?.5:-2.5):(yr>d.y+1?-2.5:d.y-yr<=15?1:0)}
+ const g=(r.genre_ids||[]).map(x=>GEN[x]).filter(Boolean);if(g.length&&d.g)s+=g.some(x=>d.g.includes(x)||x=='T'&&d.g.includes('K')||x=='K'&&d.g.includes('T'))?1.4:-1.6;if((r.genre_ids||[]).includes(16)&&d.g&&!/[FN]/.test(d.g))s-=1.5;
+ return s-i*.12};
+const api=(path,q)=>fetch(`https://api.themoviedb.org/3/${path}?api_key=${encodeURIComponent(key)}&language=es-AR${Object.entries(q||{}).map(([a,b])=>`&${a}=${encodeURIComponent(b)}`).join('')}`).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const find=async(d,min=2.9)=>{const path=d.mov?'search/movie':'search/tv';let best=null,bs=min;for(const q of [{query:d.t,year:d.y},{query:d.t}]){const j=await api(path,q);(j.results||[]).slice(0,12).forEach((r,i)=>{const s=score(d,r,i);if(s>bs){bs=s;best=r}});if(best)break}return best};
+const keep=()=>{clearTimeout(keep.t);keep.t=setTimeout(()=>LS.s('tc2',JSON.stringify(tc)),1200)};
 const tmdb=d=>{const k=d.p+d.id;if(!key)return Promise.resolve(null);if(k in tc)return Promise.resolve(tc[k]);if(pend.has(k))return pend.get(k);
- const u=`https://api.themoviedb.org/3/search/${d.mov?'movie':'tv'}?language=es-AR&api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(d.t)}`,get=x=>fetch(x).then(r=>{if(!r.ok)throw r.status;return r.json()});
- const p=(d.mov?get(u+`&year=${d.y}`).then(j=>(j.results||[]).length?j:get(u)):get(u)).then(j=>{const r=(j.results||[])[0];tc[k]=r?{i:r.id,p:r.poster_path||'',b:r.backdrop_path||''}:0;clearTimeout(tmdb.t);tmdb.t=setTimeout(()=>LS.s('tc',JSON.stringify(tc)),1500);return tc[k]}).catch(()=>null).finally(()=>pend.delete(k));pend.set(k,p);return p};
+ const p=find(d).then(r=>{tc[k]=r?{i:r.id,p:r.poster_path||'',b:r.backdrop_path||'',d:r.release_date||r.first_air_date||'',v:r.vote_average||0,n:r.vote_count||0,o:(r.overview||'').slice(0,260)}:0;keep();return tc[k]}).catch(()=>null).finally(()=>pend.delete(k));pend.set(k,p);return p};
+/* Completa los datos de todo el catálogo de fondo, para ordenar por fecha y puntaje */
+let filling=false;const fill=async()=>{if(!key||filling)return;filling=true;const L=D.filter(d=>!((d.p+d.id)in tc)),tot=L.length;let bad=0;$('pr').hidden=!tot;
+ await Promise.all([0,1,2,3].map(async()=>{while(L.length&&bad<12){const d=L.shift();if(await tmdb(d)===null)bad++;$('pr').textContent=`Completando fechas y puntajes: ${tot-L.length} de ${tot}`}}));filling=false;
+ $('pr').textContent=bad>=12?'TMDB no respondió. Revisá la clave en Ajustes.':'';$('pr').hidden=bad<12;if(tot&&bad<12)for(const i of R.keys())if(R[i].k)track(i)};
 const img=(path,w)=>/^\/[\w.-]+$/.test(path)?`<img alt="" src="https://image.tmdb.org/t/p/${w}${path}">`:'';
 const vis=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){vis.unobserve(e.target);const d=by.get(e.target.dataset.k);tmdb(d).then(r=>{const po=e.target.querySelector('.po');if(r&&r.p&&po&&!po.querySelector('img')){po.querySelector('svg').insertAdjacentHTML('afterend',img(r.p,'w342'));po.querySelector('strong').style.display='none'}})}},{rootMargin:'200px'});
 const watch=el=>{if(key)el.querySelectorAll('.card').forEach(c=>vis.observe(c))};
@@ -947,21 +990,34 @@ const watch=el=>{if(key)el.querySelectorAll('.card').forEach(c=>vis.observe(c))}
 /* Inicio */
 const day=new Date(),seed=day.getFullYear()*400+day.getMonth()*32+day.getDate();
 const mix=a=>[...a].sort((x,y)=>(x.h*seed%9973)-(y.h*seed%9973));
-let cur=null;
-const hero=d=>{if(!d||cur===d)return;cur=d;$('ht').textContent=d.t;$('hm').innerHTML=meta(d);$('ha').innerHTML=acts(d);$('hart').innerHTML=art(d);tmdb(d).then(r=>{if(cur===d&&r&&r.b)$('hart').innerHTML=img(r.b,'w1280')})};
+let slides=[],si=0,cur=null,hz=null;
+const hero=d=>{if(!d)return;cur=d;const r=tc[d.p+d.id],c=PAL[mot(d)][d.h%PAL[mot(d)].length];$('ht').textContent=d.t;$('hm').innerHTML=meta(d);$('hs').textContent=r&&r.o||'';$('ha').innerHTML=acts(d)+`<button class="btn" data-info>Más info</button>`;
+ $('hart').innerHTML=r&&r.b?img(r.b,'w1280'):`<div class="flat" style="--c0:${c[0]};--c1:${c[1]}"><span>${art(d)}</span></div>`;[...$('dots').children].forEach((b,i)=>b.setAttribute('aria-current',i==si))};
+const slide=i=>{if(!slides.length)return;si=(i+slides.length)%slides.length;hero(slides[si])};
+const spin=()=>{clearInterval(hz);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hz=setInterval(()=>{if(!document.hidden&&scrollY<200&&$('dlg').hidden&&!$('home').hidden&&!$('hero').matches(':hover,:focus-within'))slide(si+1)},9000)};
+const deck=async()=>{const pool=mix(D.filter(d=>d.av=='i'&&!d.w&&(d.y>=2023||d.im>=7.2)));slides=pool.slice(0,6);const paint=()=>{$('dots').innerHTML=slides.map((d,i)=>{const r=tc[d.p+d.id];return`<button data-s="${i}" aria-label="${esc(d.t)}">${r&&r.p?img(r.p,'w154'):art(d)}</button>`}).join('');slide(0)};
+ if(!key){paint();spin();return}
+ const good=[];for(let i=0;i<Math.min(pool.length,40)&&good.length<6;i+=6){const g=await Promise.all(pool.slice(i,i+6).map(async d=>{const r=await tmdb(d);return r&&r.b&&r.o?d:null}));good.push(...g.filter(Boolean))}if(good.length>2)slides=good.slice(0,6);const f=document.activeElement?.closest?.('#hero');paint();if(f)$('ha').querySelector('.go')?.focus({preventScroll:true});spin()};
 let R=[];
-const home=()=>{const inc=D.filter(d=>d.av=='i'),g=k=>['Todo: '+G[k],()=>mix(inc.filter(d=>d.g.includes(k))),{g:k}];
- R=[['Seguir viendo',()=>D.filter(d=>d.w).sort((a,b)=>pct(b)-pct(a)||b.y-a.y),{ti:'w'}],['Mejor puntuadas en IMDb',()=>inc.filter(d=>d.im&&!d.w).sort((a,b)=>b.im-a.im),{or:'im'}],['De 2026',()=>mix(inc.filter(d=>d.y==2026)),{}],['Películas de hasta 95 minutos',()=>mix(inc.filter(d=>d.min&&d.min<=95)),{ti:'k'}],['Series para un fin de semana',()=>mix(inc.filter(d=>d.sh)),{ti:'c'}],['Argentinas',()=>mix(inc.filter(d=>d.c=='AR')),{co:'AR'}],g('T'),g('C'),g('K'),g('A'),g('X'),g('S'),g('O'),g('M'),g('P'),g('V'),['En Disney+',()=>mix(D.filter(d=>d.p=='d')),{pl:'d'}],['En Apple TV',()=>mix(D.filter(d=>d.p=='a')),{pl:'a'}],g('U'),g('N')].map(([t,f,q])=>({t:t.replace('Todo: ',''),l:f(),q})).filter(r=>r.l.length>2);
- $('rows').innerHTML=R.map((r,i)=>`<section class="row" aria-label="${r.t}"><div class="rh"><h2>${r.t}</h2><button data-r="${i}" aria-label="Ver todo: ${r.t}">Ver todo</button></div><div class="tr">${r.l.slice(0,18).map(card).join('')}</div></section>`).join('');
- watch($('rows'));cur=null;const top=inc.filter(d=>d.im>=7.2&&!d.w);hero(top.length?mix(top)[0]:D[0]);
- const c=p=>D.filter(d=>d.p==p).length;$('fd').textContent=`${D.length} títulos: ${Object.keys(P).map(p=>c(p)+' en '+P[p][0]).join(', ')}. ${LS.g('catd')&&APP?'Actualizado el '+LS.g('catd'):'Foto del 27 de diciembre de 2026'}, sin lo que ya viste ni lo que dejó de estar disponible.`;
+const pick=r=>r.k?r.f(r.v):r.f();
+const track=i=>{const el=$('rows').children[i]?.querySelector('.tr');if(!el)return;const f=el.contains(document.activeElement);el.innerHTML=pick(R[i]).slice(0,20).map(card).join('');el.scrollLeft=0;watch(el);if(f)el.querySelector('.card')?.focus({preventScroll:true})};
+const home=()=>{const inc=D.filter(d=>d.av=='i'),kind=(l,v)=>l.filter(d=>v=='p'?d.mov:!d.mov),when=d=>{const r=tc[d.p+d.id];return d.mov&&r&&r.d?r.d:d.y+(r&&r.d&&r.d.startsWith(d.y)?r.d.slice(4):'-00')},g=k=>({t:G[k],f:()=>mix(inc.filter(d=>d.g.includes(k))),q:{g:k}});
+ R=[{t:'Seguir viendo',f:()=>D.filter(d=>d.w).sort((a,b)=>pct(b)-pct(a)||b.y-a.y),q:{ti:'w'}},
+ {t:'Últimos estrenos',k:'est',f:v=>kind(inc,v).sort((a,b)=>when(b).localeCompare(when(a))||a.s.localeCompare(b.s)),q:{or:'y'}},
+ {t:'Mejor puntuadas',k:'mej',f:v=>kind(inc,v).filter(rt).sort((a,b)=>rt(b)-rt(a)),q:{or:'im'}},
+ {t:'Argentinas',f:()=>mix(inc.filter(d=>d.c=='AR')),q:{co:'AR'}},
+ {t:'Películas de hasta 95 minutos',f:()=>mix(inc.filter(d=>d.min&&d.min<=95)),q:{ti:'k'}},{t:'Series para un fin de semana',f:()=>mix(inc.filter(d=>d.sh)),q:{ti:'c'}},g('T'),g('C'),g('K'),g('A'),g('X'),g('S'),g('O'),g('M'),g('P'),g('V'),{t:'En Disney+',f:()=>mix(D.filter(d=>d.p=='d')),q:{pl:'d'}},{t:'En Apple TV',f:()=>mix(D.filter(d=>d.p=='a')),q:{pl:'a'}},g('U'),g('N')]
+ .map(r=>r.k?{...r,v:LS.g('v_'+r.k)=='s'?'s':'p'}:r).filter(r=>r.k||pick(r).length>2);
+ $('rows').innerHTML=R.map((r,i)=>`<section class="row" aria-label="${r.t}"><div class="rh"><span><h2>${r.t}</h2>${r.k?`<span class="seg" role="group" aria-label="${r.t}">${[['p','Películas'],['s','Series']].map(([v,n])=>`<button data-v="${v}" data-i="${i}" aria-pressed="${r.v==v}">${n}</button>`).join('')}</span>`:''}</span><button data-r="${i}" aria-label="Ver todo: ${r.t}">Ver todo</button></div><div class="tr">${pick(r).slice(0,20).map(card).join('')}</div></section>`).join('');
+ watch($('rows'));deck();fill();
+ const c=p=>D.filter(d=>d.p==p).length;$('fd').textContent=`${D.length} títulos: ${Object.keys(P).map(p=>c(p)+' en '+P[p][0]).join(', ')}. ${LS.g('catd')&&EXT?'Actualizado el '+LS.g('catd'):'Foto del 27 de diciembre de 2026'}, sin lo que ya viste ni lo que dejó de estar disponible.`;
  $('co').innerHTML='<option value="">Cualquier origen</option>'+Object.keys(C).map(k=>[k,D.filter(d=>d.c==k).length]).filter(x=>x[1]).sort((a,b)=>(b[0]=='AR')-(a[0]=='AR')||b[1]-a[1]).map(([k,n])=>`<option value="${k}">${C[k]} (${n})</option>`).join('')};
 
 /* Explorar */
 const sel=new Set();let now=[],lim=60;const F=['q','pl','ti','di','co','or'];
 const draw=()=>{const q=norm($('q').value.trim()),[pl,ti,di,co,or]=F.slice(1).map(i=>$(i).value);
  now=D.filter(d=>(!q||d.s.includes(q))&&(!pl||d.p==pl)&&(!co||d.c==co)&&(!di||d.av==di)&&(!ti||(ti=='p'?d.mov:ti=='k'?d.min&&d.min<=95:ti=='s'?!d.mov:ti=='c'?d.sh:!!d.w))&&[...sel].every(g=>d.g.includes(g)));
- now.sort((a,b)=>(or=='y'?b.y-a.y:or=='o'?a.y-b.y:or=='im'?b.im-a.im:0)||a.s.localeCompare(b.s));
+ now.sort((a,b)=>(or=='y'?b.y-a.y:or=='o'?a.y-b.y:or=='im'?rt(b)-rt(a):0)||a.s.localeCompare(b.s));
  for(const b of $('chips').children){const g=b.dataset.g,n=now.filter(d=>d.g.includes(g)).length;b.lastChild.textContent=n;b.setAttribute('aria-pressed',sel.has(g));b.disabled=!n&&!sel.has(g)}
  $('n').textContent=now.length?now.length+(now.length==1?' título':' títulos'):'Nada con esos filtros';lim=60;$('grid').innerHTML=now.slice(0,lim).map(card).join('');$('more').hidden=now.length<=lim;watch($('grid'))};
 $('chips').innerHTML=Object.keys(G).map(k=>`<button data-g="${k}" aria-pressed="false">${G[k]}<span></span></button>`).join('');
@@ -970,25 +1026,54 @@ const open=q=>{sel.clear();for(const i of F)$(i).value=i=='or'?'y':'';if(q.g)sel
 
 /* Ficha */
 let back=null;
-const show=(d,extra='')=>{if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=`<button class="btn x" data-x>Cerrar</button>${poster(d)}<div class="in"><h2>${esc(d.t)}</h2><p class="meta">${meta(d)}</p><div class="acts">${acts(d)}${extra}</div></div>`;$('dlg').hidden=false;$('box').querySelector('.go').focus();
- tmdb(d).then(async r=>{if(!r)return;if(r.p)$('box').querySelector('svg')?.insertAdjacentHTML('afterend',img(r.p,'w500'));if(!d.imid)try{const j=await(await fetch(`https://api.themoviedb.org/3/${d.mov?'movie':'tv'}/${r.i}/external_ids?api_key=${encodeURIComponent(key)}`)).json();if(/^tt\d+$/.test(j.imdb_id)){d.imid=j.imdb_id;const a=$('box').querySelector('[data-o=i]');if(a)a.href=imdb(d)}}catch(e){}})};
+const show=(d,extra='')=>{if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=`<button class="btn x" data-x>Cerrar</button>${poster(d)}<div class="in"><h2>${esc(d.t)}</h2><p class="meta">${meta(d)}</p><p id="dov" class="meta">${esc((tc[d.p+d.id]||{}).o||'')}</p><div class="acts">${acts(d)}${extra}</div></div>`;$('dlg').hidden=false;$('box').querySelector('.go').focus();
+ tmdb(d).then(async r=>{if(!r||!$('dov'))return;$('dov').textContent=r.o||'';if(r.p)$('box').querySelector('svg')?.insertAdjacentHTML('afterend',img(r.p,'w500'));if(!d.imid)try{const j=await(await fetch(`https://api.themoviedb.org/3/${d.mov?'movie':'tv'}/${r.i}/external_ids?api_key=${encodeURIComponent(key)}`)).json();if(/^tt\d+$/.test(j.imdb_id)){d.imid=j.imdb_id;const a=$('box').querySelector('[data-o=i]');if(a)a.href=imdb(d)}}catch(e){}})};
 const hide=()=>{$('dlg').hidden=true;back?.isConnected&&back.focus({preventScroll:true})};
 const rnd=()=>{const base=$('exp').hidden?D:now,l=base.filter(d=>$('di').value=='$'&&!$('exp').hidden||d.av=='i');if(l.length)show(l[Math.floor(Math.random()*l.length)],'<button class="btn" data-again>Otra</button>')};
 
+/* Actualizar desde la web: lee cada plataforma con un marcador, compara y guarda en GitHub */
+const REPO='pmregini/mis-listas',COL=()=>'javascript:'+encodeURIComponent($('col').textContent.trim());let inb=null;
+const clean=s=>nk(s.replace(/\s*\(4K UHD\)$/i,'').replace(/(,| -|:| –)?\s*(Season|Temporada|Saison)\s*\d+.*$/i,''));
+const updUI=msg=>{if($('dlg').hidden)back=document.activeElement;const L={n:'https://www.netflix.com/browse/my-list',p:'https://www.primevideo.com/mystuff/watchlist',d:'https://www.disneyplus.com/es-419/browse/watchlist',a:'https://tv.apple.com/us/collection/watchlist/uts.col.Watchlist',h:'https://www.hbomax.com/my-stuff'};
+ $('box').innerHTML=`<button class="btn x" data-x>Cerrar</button><div class="in" id="upd" style="grid-column:1/-1"><h2>Actualizar</h2><p class="meta" id="um" aria-live="polite">${msg||'Esta página no puede entrar sola a tus cuentas. Un marcador lee la lista donde ya estás logueado, y vos la pegás acá.'}</p><ol><li>La primera vez, arrastrá este botón a la barra de marcadores: <a class="btn" id="bm">Leer mi lista</a></li><li>Abrí la plataforma y, ya en tu lista, tocá el marcador:<div class="links">${Object.keys(L).map(p=>`<a href="${L[p]}" target="_blank" rel="noopener">${P[p][0]}</a>`).join('')}</div></li><li>Cuando termine, tocá Copiar lista y volvé acá.</li></ol><div class="acts"><button class="btn go" data-paste>Pegar lista</button></div><textarea id="ut" aria-label="Lista copiada" placeholder="O pegala acá" style="margin-top:12px"></textarea><div id="ur"></div><details><summary>Guardar en GitHub automáticamente</summary><p class="meta">Con un token de GitHub, los cambios llegan solos a la web y al TV. Creá uno en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub</a>, solo para el repo mis-listas y con permiso Contents: Read and write. Queda guardado en este navegador.</p><input id="gt" type="password" autocomplete="off" aria-label="Token de GitHub" style="width:100%;height:46px;border-radius:10px;border:1px solid #ffffff2b;background:#0b0a0c;padding:0 12px" value="${esc(LS.g('gh')||'')}"><div class="acts" style="margin-top:10px"><button class="btn" data-tok>Guardar token</button></div></details></div>`;
+ $('bm').setAttribute('href',COL());$('bm').onclick=e=>{e.preventDefault();$('um').textContent='Ese botón no se toca acá: arrastralo a la barra de marcadores y usalo dentro de la plataforma.'};$('ut').oninput=()=>review($('ut').value);$('dlg').hidden=false;$('box').querySelector('[data-paste]').focus()};
+const review=async txt=>{const L=txt.trim().split('\n'),m=/^MISLISTAS\|([npdah])\|(\d+)$/.exec((L.shift()||'').trim());inb=null;$('ur').innerHTML='';if(!m){$('um').textContent='Eso no es una lista copiada con el marcador.';return}
+ const p=m[1],idp=p=='h'?i=>i.replace(/^movie\//,''):i=>i,rows=L.map(l=>l.trim().split('|')).filter(x=>x.length==2&&/^[\w.\/-]+$/.test(x[0])&&x[1]).map(([i,t])=>[idp(i),t]);
+ if(rows.length!=+m[2]){$('um').textContent=`La lista llegó incompleta (${rows.length} de ${m[2]}). Copiala de nuevo.`;return}
+ const mine=D.filter(d=>d.p==p),have=new Set(mine.map(d=>d.id)),names=new Set(mine.map(d=>clean(d.t))),ids=new Set(rows.map(r=>r[0])),inNames=new Set(rows.map(r=>clean(r[1])));
+ const seen=new Set(),add=rows.filter(([i,t])=>{if(have.has(i)||seen.has(i))return false;seen.add(i);if(p!='p')return true;const c=clean(t);if(names.has(c))return false;names.add(c);return true}),gone=mine.filter(d=>!ids.has(d.id)&&!(p=='p'&&inNames.has(clean(d.t)))),risky=rows.length<mine.length*.6||p=='n'&&rows.length>=500;
+ inb={p,add,gone};const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('um').textContent=`${P[p][0]}: ${rows.length} títulos leídos.`;
+ $('ur').innerHTML=add.length||gone.length?`${add.length?`<details open><summary>${add.length} para sumar</summary><ul>${li(add.map(x=>x[1]))}</ul></details>`:''}${gone.length?`<details><summary>${gone.length} que ya no están en tu lista</summary><ul>${li(gone.map(d=>d.t))}</ul></details><label><input type="checkbox" id="ug" ${risky?'':'checked'}>Sacarlos también del catálogo</label>${risky?`<p class="meta">${p=='n'&&rows.length>=500?'Netflix muestra hasta 500, así que pueden seguir en tu lista aunque no se vean.':'La lista leída es mucho más corta que la anterior. Revisá que hayas usado tu perfil.'}</p>`:''}`:''}${add.length&&!key?'<p class="meta">Para sumar títulos hace falta la clave de TMDB: de ahí salen género y año. Cargala en Ajustes.</p>':'<div class="acts"><button class="btn go" data-apply>Guardar cambios</button></div>'}`:'<p class="meta">Está todo igual, no hay nada para cambiar.</p>'};
+const guess=async(p,i,t)=>{const T=t.replace(/(,| -|:| –)?\s*Season\s*\d+.*$/i,''),forced=/^show\//.test(i)?'tv':p=='a'&&/^movie\//.test(i)||p=='h'?'movie':/Season\s*\d+/i.test(t)?'tv':'';let r=null;
+ if(forced){const j=await api('search/'+forced,{query:T});r=(j.results||[]).map(x=>({...x,media_type:forced}))}else{const j=await api('search/multi',{query:T});r=(j.results||[]).filter(x=>x.media_type=='movie'||x.media_type=='tv')}
+ const k=nk(T);r=r.find(x=>[x.title,x.name,x.original_title,x.original_name].map(nk).includes(k))||r[0];if(!r)return null;const tv=r.media_type=='tv',g=[...new Set((r.genre_ids||[]).map(x=>GEN[x]).filter(Boolean))].join('');let y=+(r.release_date||r.first_air_date||'').slice(0,4),k2='',c='';
+ try{const f=await api((tv?'tv/':'movie/')+r.id);if(tv){y=+(f.last_air_date||'').slice(0,4)||y;k2=f.number_of_seasons>1?f.number_of_seasons+'t':(f.number_of_episodes||0)>0?f.number_of_episodes+'e':'s'}else k2=f.runtime?String(f.runtime):'';c=((tv?f.origin_country:(f.production_countries||[]).map(x=>x.iso_3166_1))||[])[0]||'';if(!C[c])c=''}catch(e){if(tv)k2='s'}
+ return[p,i,T.replace(/[|\n]/g,' '),y||new Date().getFullYear(),k2,g||'D',c,'','','']};
+const dump=()=>D.map(d=>d.raw).join('\n');
+const push=async txt=>{const tk=LS.g('gh');if(!tk)return false;const u=`https://api.github.com/repos/${REPO}/contents/catalogo.txt`,H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};const g=await fetch(u,{headers:H,cache:'no-store'});if(!g.ok&&g.status!=404)throw g.status;const sha=g.ok?(await g.json()).sha:undefined;const by8=new TextEncoder().encode(txt);let s='';for(const b of by8)s+=String.fromCharCode(b);const r=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:'Actualiza el catálogo',content:btoa(s),sha})});if(!r.ok)throw r.status;return true};
+const apply=async btn=>{if(!inb)return;btn.disabled=true;const{p,add,gone}=inb,out=$('ug')&&$('ug').checked?new Set(gone.map(d=>d.id)):new Set();let L=D.filter(d=>!(d.p==p&&out.has(d.id))).map(d=>d.raw),miss=[],n=0;
+ for(const[i,t]of add){n++;$('um').textContent=`Buscando datos: ${n} de ${add.length}`;try{const r=await guess(p,i,t);if(r)L.unshift(r.join('|'));else miss.push(t)}catch(e){miss.push(t)}}
+ const txt=L.join('\n');LS.s('cat',txt);LS.s('catt',Date.now());LS.s('catd',new Date().toLocaleDateString('es-AR'));D=parse(txt);by=new Map(D.map(d=>[d.p+d.id,d]));home();draw();
+ let m=`Listo: sumé ${add.length-miss.length} y saqué ${out.size}. `;if(miss.length)m+=`Sin datos en TMDB, quedaron afuera: ${esc(miss.join(', '))}. `;
+ let saved=false;try{saved=await push(txt);if(saved)m+='Guardado en GitHub; el TV lo toma en unos minutos.'}catch(e){m+=e==401||e==403||e==404?'GitHub rechazó el token: revisá que tenga permiso sobre mis-listas. ':'No pude guardar en GitHub. '}
+ if(!saved)m+=' Por ahora quedó solo en este navegador.';updUI(m);if(!saved){const a=document.createElement('a');a.className='btn';a.textContent='Descargar catalogo.txt';a.download='catalogo.txt';a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));$('ur').append(a);const q=document.createElement('p');q.className='meta';q.textContent='Subilo al repo para que llegue al resto de tus dispositivos.';$('ur').append(q)}};
+
 /* Ajustes y actualización (app de TV) */
-const settings=msg=>{if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=`<div class="in" id="set" style="grid-column:1/-1"><h2>Ajustes</h2><p class="meta">${msg||(APP?'La app se actualiza sola al abrirse, desde la dirección que cargues acá.':'La clave queda guardada solo en este navegador.')}</p><label for="su"${APP?'':' hidden'}>Dirección del catálogo (https)</label><input id="su"${APP?'':' hidden'} value="${esc(LS.g('src')||'')}" placeholder="https://"><label for="sk">Clave de TMDB, para ver los pósters oficiales</label><input id="sk" value="${esc(LS.g('tmdb')||'')}"><div class="acts" style="margin-top:18px"><button class="btn go" data-save>Guardar y actualizar</button><button class="btn" data-x>Cerrar</button></div></div>`;$('dlg').hidden=false;$(APP?'su':'sk').focus()};
-window.onCatalog=(ok,t)=>{if(ok&&okData(t)){LS.s('cat',t);LS.s('catd',new Date().toLocaleDateString('es-AR'));D=parse(t);by=new Map(D.map(d=>[d.p+d.id,d]));home();draw()}if($('set'))settings(ok&&okData(t)?`Actualizado: ${D.length} títulos.`:'No pude leer esa dirección. Sigue el catálogo que ya estaba.')};
-const pull=()=>{const u=LS.g('src');if(APP&&u)APP.fetch(u)};
+const settings=msg=>{if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=`<div class="in" id="set" style="grid-column:1/-1"><h2>Ajustes</h2><p class="meta">${msg||(APP?'La app se actualiza sola al abrirse, desde la dirección que cargues acá.':'La clave queda guardada solo en este navegador.')}</p><label for="su"${APP?'':' hidden'}>Dirección del catálogo (https)</label><input id="su"${APP?'':' hidden'} value="${esc(LS.g('src')||SRC)}" placeholder="https://"><label for="sk">Clave de TMDB, para ver los pósters oficiales</label><input id="sk" value="${esc(LS.g('tmdb')||'')}"><div class="acts" style="margin-top:18px"><button class="btn go" data-save>Guardar y actualizar</button><button class="btn" data-x>Cerrar</button></div></div>`;$('dlg').hidden=false;$(APP?'su':'sk').focus()};
+window.onCatalog=(ok,t)=>{if(ok&&okData(t)){if(!APP&&Date.now()-(+LS.g('catt')||0)<9e5&&LS.g('cat'))return;if(dump()==t.trim())return $('set')&&settings('Ya tenías la última versión.');LS.s('cat',t);LS.s('catd',new Date().toLocaleDateString('es-AR'));D=parse(t);by=new Map(D.map(d=>[d.p+d.id,d]));home();draw()}if($('set'))settings(ok&&okData(t)?`Actualizado: ${D.length} títulos.`:'No pude leer esa dirección. Sigue el catálogo que ya estaba.')};
+const pull=()=>{const u=LS.g('src')||SRC;if(APP&&u)APP.fetch(u)};
 
 document.addEventListener('click',e=>{const t=e.target,c=t.closest('.card'),a=t.closest('a[data-o]'),r=t.closest('[data-r]'),g=t.closest('#chips button');
  if(a&&APP){e.preventDefault();APP.open(a.dataset.o,a.href);return}
- if(c)show(by.get(c.dataset.k));else if(r)open(R[r.dataset.r].q);else if(g){const k=g.dataset.g;sel.has(k)?sel.delete(k):sel.add(k);draw()}
+ if(t.closest('[data-info]')){show(cur);return}const s=t.closest('[data-s]'),v=t.closest('[data-v]');if(s){slide(+s.dataset.s);spin();return}if(v){const r=R[v.dataset.i];r.v=v.dataset.v;LS.s('v_'+r.k,r.v);for(const b of v.parentNode.children)b.setAttribute('aria-pressed',b==v);track(+v.dataset.i);return}
+ if(t.closest('[data-paste]')){navigator.clipboard.readText().then(x=>{$('ut').value=x;review(x)}).catch(()=>{$('um').textContent='El navegador no me dejó leer el portapapeles. Pegala en el recuadro.';$('ut').focus()});return}if(t.closest('[data-apply]')){apply(t.closest('[data-apply]'));return}if(t.closest('[data-tok]')){LS.s('gh',$('gt').value.trim());$('um').textContent=$('gt').value.trim()?'Token guardado en este navegador.':'Token borrado.';return}
+ if(c)show(by.get(c.dataset.k));else if(r){const x=R[r.dataset.r];open(x.k?{...x.q,ti:x.v}:x.q)}else if(g){const k=g.dataset.g;sel.has(k)?sel.delete(k):sel.add(k);draw()}
  else if(t.closest('[data-x]')||t===$('dlg'))hide();else if(t.closest('[data-again]'))rnd();
- else if(t.closest('[data-save]')){LS.s('src',$('su').value.trim());LS.s('tmdb',$('sk').value.trim());key=$('sk').value.trim();$('tm').hidden=!key;$('ns').textContent=key?'Ajustes':'Activar pósters';tc={};home();draw();if(APP&&LS.g('src'))pull();else hide()}});
-$('nh').onclick=()=>view('home');$('ne').onclick=()=>{view('exp');draw()};$('nr').onclick=rnd;$('ns').onclick=()=>settings();
+ else if(t.closest('[data-save]')){LS.s('src',$('su').value.trim());LS.s('tmdb',$('sk').value.trim());key=$('sk').value.trim();$('tm').hidden=!key;$('ns').textContent=key?'Ajustes':'Activar pósters';tc={};LS.s('tc2','{}');home();draw();if(APP)pull();else hide()}});
+$('nh').onclick=()=>view('home');$('ne').onclick=()=>{view('exp');draw()};$('nr').onclick=rnd;$('ns').onclick=()=>settings();$('nu').onclick=()=>updUI();
 $('q').oninput=draw;for(const i of F.slice(1))$(i).onchange=draw;$('cl').onclick=()=>open({});
 $('more').onclick=()=>{const o=lim;lim+=60;$('grid').insertAdjacentHTML('beforeend',now.slice(o,lim).map(card).join(''));$('more').hidden=now.length<=lim;$('grid').children[o]?.focus();watch($('grid'))};
-document.addEventListener('focusin',e=>{const c=e.target.closest?.('#rows .card');if(c&&(APP||document.documentElement.classList.contains('tv')))hero(by.get(c.dataset.k))});
 
 /* Flechas: foco por posición en pantalla */
 const foc=()=>[...($('dlg').hidden?document:$('dlg')).querySelectorAll('button,a[href],input,select')].filter(e=>!e.disabled&&e.offsetParent!==null&&(e.getClientRects().length));
@@ -1004,8 +1089,8 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dlg').hidden){hi
 document.addEventListener('pointermove',e=>{if(!APP&&e.movementX)document.documentElement.classList.remove('tv')},{passive:true});
 window.goBack=()=>{if(!$('dlg').hidden){hide();return true}if($('home').hidden){view('home');$('nh').focus();return true}if(scrollY>200){scrollTo(0,0);$('nh').focus();return true}return false};
 
-if(EXT){$('ns').hidden=false;if(!key)$('ns').textContent='Activar pósters';$('tm').hidden=!key}
-home();draw();if(/\.github\.io$/.test(location.hostname))fetch('catalogo.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>okData(t)&&window.onCatalog(true,t)).catch(()=>{});
-if(APP){$('ha').querySelector('.go')?.focus();pull()}
+if(WEB)$('nu').hidden=false;if(EXT){$('ns').hidden=false;if(!key)$('ns').textContent='Activar pósters';$('tm').hidden=!key}
+home();draw();if(!APP&&/\.github\.io$/.test(location.hostname))fetch('catalogo.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>okData(t)&&window.onCatalog(true,t)).catch(()=>{});
+if(APP){$('nh').focus();pull()}
 }
 </script></body></html>
