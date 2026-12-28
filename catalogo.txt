@@ -825,3 +825,7 @@ d|e01d2440-1ddc-4c1c-a458-f5e8cc54d7fc|Popstars|2026|1t|RU||||s|||s
 d|13988f84-f1c8-40dd-a73c-4e71ab4bbe63|The Dropout|2022|1t|DV||||s|||s
 d|4d9ad5b3-6925-4e94-9b0b-49b9f8cf81f2|El paciente|2022|1t|DT||||s|||s
 h|show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb|El Ensayo|2022|s|C||||s|||s
+p|0NFF6M235L839YR5IRYAZKNS8M|The Tinellis|2025|2t|R|||i|s|2025-02-23|2026-09-29|s
+p|0OUAOS1UYT65XJT57HEC4666U2|The Chosen|2019|6t|D||9.1|i|s|2026-12-13|2019-04-20|s
+p|0P55QRA4ALS4K7M7XR2XTLPJ07|Devil in Disguise: John Wayne Gacy|2026|1t|DTV|||i|s|2026-07-13|2026-02-03|s
+p|0F82L9EDQ796SVGJ1HIUJELG8T|Padre no hay más que uno, la serie|2026|1t|C|||i|s|2026-08-22|2026-01-24|s
