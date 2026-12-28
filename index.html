@@ -919,7 +919,11 @@ p|0ONGKHWBI6Y2CABWUR56DP08PM|Tom Clancy's Jack Ryan|2018|s|AT||8.0|i|s|2023-06-1
 p|0QN5D4WOL27JV3AR9W169JPIXA|LOL: Last One Laughing|2019|s|CR||3.6|i|||
 p|0O2X2TXP3IMEJ0AQU3MCPH8W88|De Viaje Con Los Derbez|2019|s|CR||6.3|i|||
 p|0I5H35HHPY3456HRI7TQO7EKLX|The Expanse|2015|s|DS||8.5|i|||
-p|0MJFK5BDOS4K13C3WBUIB7NY98|The Man in the High Castle|2015|s|DS||7.9|i|s|2021-06-15|</script>
+p|0MJFK5BDOS4K13C3WBUIB7NY98|The Man in the High Castle|2015|s|DS||7.9|i|s|2021-06-15|
+n|82061938|En nombre de otro|2026|129|TDI||||1|2026-12-16||s
+a|show/your-friends--neighbors/umc.cmc.74o37kzay0yuuub8iumddjsg|Your Friends & Neighbors|2026|2t|DK||||s|||s
+a|movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii|Tenzing|2026|125|DA||||6||2026-10-16|s
+a|movie/a-carpool-karaoke-christmas/umc.cmc.750u3qv5wz0d41pn1v2rvn7oe|A Carpool Karaoke Christmas|2024|59|CUN||||1||2024-12-15|s</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -934,10 +938,10 @@ const C={GB:'Reino Unido',ES:'España',AR:'Argentina',DE:'Alemania',FR:'Francia'
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hash=s=>{let x=7;for(const c of s)x=(x*31+c.codePointAt(0))%1000003;return x};
 const okData=t=>/^[npdah]\|/.test(t||'')&&t.split('\n').length>20;
-const parse=t=>t.trim().split('\n').map(l=>{const[p,id,t,y,k,g,c,im,e,w,lw,fe]=l.split('|');if(!P[p]||!t)return null;
+const parse=t=>t.trim().split('\n').map(l=>{const[p,id,t,y,k,g,c,im,e,w,lw,fe,x]=l.split('|');if(!P[p]||!t)return null;
  const num=parseInt(k),mov=!k||/^\d+$/.test(k),u=k.slice(-1);
  const len=mov?(k?(num>=60?Math.floor(num/60)+' h ':'')+(num%60?num%60+' min':''):'Película'):k=='mini'?'Miniserie':k=='s'?'Serie':u=='t'?num+(num>1?' temporadas':' temporada'):u=='p'?num+' partes':num+' episodios';
- return{raw:l,p,id,t,y:+y,g,c,mov,min:mov?num||0:0,len:len.trim(),im:+im||0,av:!e||e=='i'?'i':'$',ex:{r:'Alquiler o compra',b:'Canal aparte, alquiler o compra',c:'Necesita un canal aparte'}[e]||'',w,lw:lw||'',fe:fe||'',sh:k=='mini'||u=='e'&&num<=8,h:hash(id),s:norm(t)}}).filter(Boolean);
+ return{raw:l,p,id,t,y:+y,g,c,mov,min:mov?num||0:0,len:len.trim(),im:+im||0,av:!e||e=='i'?'i':'$',ex:{r:'Alquiler o compra',b:'Canal aparte, alquiler o compra',c:'Necesita un canal aparte'}[e]||'',w,lw:lw||'',fe:fe||'',x:!!x,sh:k=='mini'||u=='e'&&num<=8,h:hash(id),s:norm(t)}}).filter(Boolean);
 const saved=EXT&&LS.g('cat');let D=parse(okData(saved)?saved:$('data').textContent),by=new Map(D.map(d=>[d.p+d.id,d]));
 
 /* Pósters dibujados: un motivo por género, colores y posición según el título */
@@ -968,7 +972,7 @@ const gen=d=>[...d.g].slice(0,3).map(x=>G[x]).join(', ');
 const imdb=d=>{const m=d.imid||(tc[d.p+d.id]||{}).m;return m?'https://www.imdb.com/title/'+m+'/':'https://www.imdb.com/find/?s=tt&q='+encodeURIComponent(d.t+(d.mov?' '+d.y:''))};
 const poster=d=>`<span class="po">${art(d)}<strong${d.t.length>26?' class="l"':''}>${esc(d.t)}</strong><span class="pl" style="background:${P[d.p][2]}">${P[d.p][0]}</span>${rate(d)?`<span class="im">${num1(rt(d))}</span>`:''}${pct(d)?`<span class="bar"><i style="width:${pct(d)}%"></i></span>`:''}</span>`;
 const card=d=>`<button class="card" data-k="${esc(d.p+d.id)}" aria-label="${esc(d.t)}, ${P[d.p][0]}">${poster(d)}<span class="sub">${d.w=='s'?'Empezada, ':pct(d)?'Vas '+pct(d)+'%, ':''}${d.y}, ${d.len}${d.av=='$'?', pago aparte':''}</span></button>`;
-const meta=(d,full)=>`<b>${P[d.p][0]}</b>, ${full?fecha(d):d.y}, ${d.len}${rate(d)?`, <span class="star">${rate(d)[1]} ${num1(rt(d))}</span>`:''}${full?d.c&&C[d.c]?'<br>'+C[d.c]:'':'<br>'+gen(d)+(d.c&&C[d.c]?', '+C[d.c]:'')}${d.ex?'<br>'+d.ex:''}${pct(d)?'<br>Vas por el '+pct(d)+'%':d.w=='s'?'<br>La tenés empezada':''}`;
+const meta=(d,full)=>`<b>${P[d.p][0]}</b>, ${full?fecha(d):d.y}, ${d.len}${rate(d)?`, <span class="star">${rate(d)[1]} ${num1(rt(d))}</span>`:''}${full?d.c&&C[d.c]?'<br>'+C[d.c]:'':'<br>'+gen(d)+(d.c&&C[d.c]?', '+C[d.c]:'')}${d.ex?'<br>'+d.ex:''}${pct(d)?'<br>Vas por el '+pct(d)+'%':d.w=='s'?'<br>La tenés empezada':''}${full&&d.x?'<br>No está en tu lista':''}`;
 const acts=d=>`<a class="btn go" target="_blank" rel="noopener" data-o="${esc(d.p)}" href="${esc(url(d))}">Ver en ${P[d.p][0]}</a><a class="btn" target="_blank" rel="noopener" data-o="i" href="${esc(imdb(d))}">IMDb</a>`;
 
 /* TMDB opcional (en la app de TV y en la web propia, con la clave de cada uno) */
@@ -1002,28 +1006,28 @@ const hero=d=>{if(!d)return;cur=d;const r=tc[d.p+d.id],c=PAL[mot(d)][d.h%PAL[mot
  $('hart').innerHTML=r&&r.b?img(r.b,'w1280'):`<div class="flat" style="--c0:${c[0]};--c1:${c[1]}"><span>${art(d)}</span></div>`;[...$('dots').children].forEach((b,i)=>b.setAttribute('aria-current',i==si))};
 const slide=i=>{if(!slides.length)return;si=(i+slides.length)%slides.length;hero(slides[si])};
 const spin=()=>{clearInterval(hz);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hz=setInterval(()=>{if(!document.hidden&&scrollY<200&&$('dlg').hidden&&!$('home').hidden&&!$('hero').matches(':hover,:focus-within'))slide(si+1)},9000)};
-const deck=async()=>{const pool=mix(D.filter(d=>d.av=='i'&&!d.w&&(d.y>=2023||d.im>=7.2)));slides=pool.slice(0,6);const paint=()=>{$('dots').innerHTML=slides.map((d,i)=>{const r=tc[d.p+d.id];return`<button data-s="${i}" aria-label="${esc(d.t)}">${r&&r.p?img(r.p,'w154'):art(d)}</button>`}).join('');slide(0)};
+const deck=async()=>{const pool=mix(D.filter(d=>!d.x&&d.av=='i'&&!d.w&&(d.y>=2023||d.im>=7.2)));slides=pool.slice(0,6);const paint=()=>{$('dots').innerHTML=slides.map((d,i)=>{const r=tc[d.p+d.id];return`<button data-s="${i}" aria-label="${esc(d.t)}">${r&&r.p?img(r.p,'w154'):art(d)}</button>`}).join('');slide(0)};
  if(!hasT()){paint();spin();return}
  const good=[];for(let i=0;i<Math.min(pool.length,40)&&good.length<6;i+=6){const g=await Promise.all(pool.slice(i,i+6).map(async d=>{const r=await tmdb(d);return r&&r.b&&r.o?d:null}));good.push(...g.filter(Boolean))}if(good.length>2)slides=good.slice(0,6);const f=document.activeElement?.closest?.('#hero');paint();if(f)$('ha').querySelector('.go')?.focus({preventScroll:true});spin()};
 let R=[];
 const pick=r=>r.k?r.f(r.v):r.f();
 const track=i=>{const el=$('rows').children[i]?.querySelector('.tr');if(!el)return;const f=el.contains(document.activeElement);el.innerHTML=pick(R[i]).slice(0,20).map(card).join('');el.scrollLeft=0;watch(el);if(f)el.querySelector('.card')?.focus({preventScroll:true})};
-const home=()=>{const inc=D.filter(d=>d.av=='i'),kind=(l,v)=>l.filter(d=>v=='p'?d.mov:!d.mov),g=k=>({t:G[k],f:()=>mix(inc.filter(d=>d.g.includes(k))),q:{g:k}});
+const home=()=>{const own=D.filter(d=>!d.x),inc=own.filter(d=>d.av=='i'),kind=(l,v)=>l.filter(d=>v=='p'?d.mov:!d.mov),g=k=>({t:G[k],f:()=>mix(inc.filter(d=>d.g.includes(k))),q:{g:k}});
  R=[{t:'Seguir viendo',f:()=>D.filter(d=>d.w).sort((a,b)=>b.lw.localeCompare(a.lw)||pct(b)-pct(a)),q:{ti:'w',or:'lw'}},
  {t:'Últimos estrenos',k:'est',f:v=>kind(inc,v).sort((a,b)=>when(b).localeCompare(when(a))||a.s.localeCompare(b.s)),q:{or:'y'}},
  {t:'Mejor puntuadas',k:'mej',f:v=>kind(inc,v).filter(rt).sort((a,b)=>rt(b)-rt(a)),q:{or:'im'}},
  {t:'Argentinas',f:()=>mix(inc.filter(d=>d.c=='AR')),q:{co:'AR'}},
- {t:'Películas de hasta 95 minutos',f:()=>mix(inc.filter(d=>d.min&&d.min<=95)),q:{ti:'k'}},{t:'Series para un fin de semana',f:()=>mix(inc.filter(d=>d.sh)),q:{ti:'c'}},g('T'),g('C'),g('K'),g('A'),g('X'),g('S'),g('O'),g('M'),g('P'),g('V'),{t:'En Disney+',f:()=>mix(D.filter(d=>d.p=='d')),q:{pl:'d'}},{t:'En Apple TV',f:()=>mix(D.filter(d=>d.p=='a')),q:{pl:'a'}},g('U'),g('N')]
+ {t:'Películas de hasta 95 minutos',f:()=>mix(inc.filter(d=>d.min&&d.min<=95)),q:{ti:'k'}},{t:'Series para un fin de semana',f:()=>mix(inc.filter(d=>d.sh)),q:{ti:'c'}},g('T'),g('C'),g('K'),g('A'),g('X'),g('S'),g('O'),g('M'),g('P'),g('V'),{t:'En Disney+',f:()=>mix(own.filter(d=>d.p=='d')),q:{pl:'d'}},{t:'En Apple TV',f:()=>mix(own.filter(d=>d.p=='a')),q:{pl:'a'}},g('U'),g('N')]
  .map(r=>r.k?{...r,v:LS.g('v_'+r.k)=='s'?'s':'p'}:r).filter(r=>r.k||pick(r).length>2);
  $('rows').innerHTML=R.map((r,i)=>`<section class="row" aria-label="${r.t}"><div class="rh"><span><h2>${r.t}</h2>${r.k?`<span class="seg" role="group" aria-label="${r.t}">${[['p','Películas'],['s','Series']].map(([v,n])=>`<button data-v="${v}" data-i="${i}" aria-pressed="${r.v==v}">${n}</button>`).join('')}</span>`:''}</span><span><span class="rn"><button data-n="-1" disabled aria-label="Anteriores: ${r.t}">‹</button><button data-n="1" aria-label="Siguientes: ${r.t}">›</button></span><button data-r="${i}" aria-label="Ver todo: ${r.t}">Ver todo</button></span></div><div class="tr">${pick(r).slice(0,20).map(card).join('')}</div></section>`).join('');
  watch($('rows'));deck();fill();
- const c=p=>D.filter(d=>d.p==p).length;$('fd').textContent=`${D.length} títulos: ${Object.keys(P).map(p=>c(p)+' en '+P[p][0]).join(', ')}. ${LS.g('catd')&&EXT?'Actualizado el '+LS.g('catd'):'Foto del 27 de diciembre de 2026'}, sin lo que ya viste ni lo que dejó de estar disponible.`;
- $('co').innerHTML='<option value="">Cualquier origen</option>'+Object.keys(C).map(k=>[k,D.filter(d=>d.c==k).length]).filter(x=>x[1]).sort((a,b)=>(b[0]=='AR')-(a[0]=='AR')||b[1]-a[1]).map(([k,n])=>`<option value="${k}">${C[k]} (${n})</option>`).join('')};
+ const c=p=>own.filter(d=>d.p==p).length;$('fd').textContent=`${own.length} títulos: ${Object.keys(P).map(p=>c(p)+' en '+P[p][0]).join(', ')}. ${LS.g('catd')&&EXT?'Actualizado el '+LS.g('catd'):'Foto del 27 de diciembre de 2026'}, sin lo que ya viste ni lo que dejó de estar disponible.`;
+ $('co').innerHTML='<option value="">Cualquier origen</option>'+Object.keys(C).map(k=>[k,own.filter(d=>d.c==k).length]).filter(x=>x[1]).sort((a,b)=>(b[0]=='AR')-(a[0]=='AR')||b[1]-a[1]).map(([k,n])=>`<option value="${k}">${C[k]} (${n})</option>`).join('')};
 
 /* Explorar */
 const sel=new Set();let now=[],lim=60;const F=['q','pl','ti','di','co','or'];
 const draw=()=>{const q=norm($('q').value.trim()),[pl,ti,di,co,or]=F.slice(1).map(i=>$(i).value);
- now=D.filter(d=>(!q||d.s.includes(q))&&(!pl||d.p==pl)&&(!co||d.c==co)&&(!di||d.av==di)&&(!ti||(ti=='p'?d.mov:ti=='k'?d.min&&d.min<=95:ti=='s'?!d.mov:ti=='c'?d.sh:!!d.w))&&[...sel].every(g=>d.g.includes(g)));
+ now=D.filter(d=>(!d.x||ti=='w')&&(!q||d.s.includes(q))&&(!pl||d.p==pl)&&(!co||d.c==co)&&(!di||d.av==di)&&(!ti||(ti=='p'?d.mov:ti=='k'?d.min&&d.min<=95:ti=='s'?!d.mov:ti=='c'?d.sh:!!d.w))&&[...sel].every(g=>d.g.includes(g)));
  now.sort((a,b)=>(or=='y'?when(b).localeCompare(when(a)):or=='o'?when(a).localeCompare(when(b)):or=='im'?rt(b)-rt(a):or=='lw'?b.lw.localeCompare(a.lw):0)||a.s.localeCompare(b.s));
  for(const b of $('chips').children){const g=b.dataset.g,n=now.filter(d=>d.g.includes(g)).length;b.lastChild.textContent=n;b.setAttribute('aria-pressed',sel.has(g));b.disabled=!n&&!sel.has(g)}
  $('n').textContent=now.length?now.length+(now.length==1?' título':' títulos'):'Nada con esos filtros';lim=60;$('grid').innerHTML=now.slice(0,lim).map(card).join('');$('more').hidden=now.length<=lim;watch($('grid'))};
@@ -1036,7 +1040,7 @@ let back=null;
 const show=(d,extra='')=>{if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=`<button class="btn x" data-x>Cerrar</button>${poster(d)}<div class="in"><h2>${esc(d.t)}</h2><p class="meta">${meta(d,1)}</p><div class="gs" role="group" aria-label="Géneros">${[...d.g].map(x=>`<button data-q="${x}">${G[x]}</button>`).join('')}</div><p id="dov" class="meta">${esc((tc[d.p+d.id]||{}).o||'')}</p><div class="acts">${acts(d)}${extra}</div></div>`;$('dlg').hidden=false;$('box').querySelector('.go').focus();
  tmdb(d).then(async r=>{if(!r||!$('dov'))return;$('dov').textContent=r.o||'';if(r.p)$('box').querySelector('svg')?.insertAdjacentHTML('afterend',img(r.p,'w500'));if(!d.imid&&!r.m&&key)try{const j=await(await fetch(`https://api.themoviedb.org/3/${d.mov?'movie':'tv'}/${r.i}/external_ids?api_key=${encodeURIComponent(key)}`)).json();if(/^tt\d+$/.test(j.imdb_id)){d.imid=j.imdb_id;const a=$('box').querySelector('[data-o=i]');if(a)a.href=imdb(d)}}catch(e){}})};
 const hide=()=>{$('dlg').hidden=true;back?.isConnected&&back.focus({preventScroll:true})};
-const rnd=()=>{const base=$('exp').hidden?D:now,l=base.filter(d=>$('di').value=='$'&&!$('exp').hidden||d.av=='i');if(l.length)show(l[Math.floor(Math.random()*l.length)],'<button class="btn" data-again>Otra</button>')};
+const rnd=()=>{const base=$('exp').hidden?D.filter(d=>!d.x):now,l=base.filter(d=>$('di').value=='$'&&!$('exp').hidden||d.av=='i');if(l.length)show(l[Math.floor(Math.random()*l.length)],'<button class="btn" data-again>Otra</button>')};
 
 /* Actualizar desde la web: lee cada plataforma con un marcador, compara y guarda en GitHub */
 const REPO='pmregini/mis-listas',COL=()=>'javascript:'+encodeURIComponent($('col').textContent.trim());let inb=null;
@@ -1047,7 +1051,7 @@ const updUI=msg=>{if($('dlg').hidden)back=document.activeElement;const L={n:'htt
 const review=async txt=>{const L=txt.trim().split('\n'),m=/^MISLISTAS\|([npdah])\|(\d+)$/.exec((L.shift()||'').trim());inb=null;$('ur').innerHTML='';if(!m){$('um').textContent='Eso no es una lista copiada con el marcador.';return}
  const p=m[1],idp=p=='h'?i=>i.replace(/^movie\//,''):i=>i,rows=L.map(l=>l.trim().split('|')).filter(x=>x.length==2&&/^[\w.\/-]+$/.test(x[0])&&x[1]).map(([i,t])=>[idp(i),t]);
  if(rows.length!=+m[2]){$('um').textContent=`La lista llegó incompleta (${rows.length} de ${m[2]}). Copiala de nuevo.`;return}
- const mine=D.filter(d=>d.p==p),have=new Set(mine.map(d=>d.id)),names=new Set(mine.map(d=>clean(d.t))),ids=new Set(rows.map(r=>r[0])),inNames=new Set(rows.map(r=>clean(r[1])));
+ const mine=D.filter(d=>d.p==p&&!d.x),have=new Set(mine.map(d=>d.id)),names=new Set(mine.map(d=>clean(d.t))),ids=new Set(rows.map(r=>r[0])),inNames=new Set(rows.map(r=>clean(r[1])));
  const seen=new Set(),add=rows.filter(([i,t])=>{if(have.has(i)||seen.has(i))return false;seen.add(i);if(p!='p')return true;const c=clean(t);if(names.has(c))return false;names.add(c);return true}),gone=mine.filter(d=>!ids.has(d.id)&&!(p=='p'&&inNames.has(clean(d.t)))),risky=rows.length<mine.length*.6||p=='n'&&rows.length>=500;
  inb={p,add,gone};const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
  $('um').textContent=`${P[p][0]}: ${rows.length} títulos leídos.`;
@@ -1065,7 +1069,7 @@ let remote=null;const share=async()=>{if(!WEB||!key||!LS.g('gh')||!remote)return
  const o=Object.fromEntries(K.map(k=>[k,tc[k]])),txt='{'+K.map(k=>JSON.stringify(k)+':'+JSON.stringify(tc[k])).join(',\n')+'}',say=m=>{$('pr').hidden=false;$('pr').textContent=m};say('Compartiendo los pósters con tus otros dispositivos…');
  for(const w of[0,4000]){if(w)await new Promise(r=>setTimeout(r,w));try{await put('tmdb.json',txt,'Actualiza los pósters');remote=o;say('Pósters compartidos: tus otros dispositivos ya no necesitan la clave.');return}catch(e){if(w||e!=409)return say('No pude compartir los pósters en GitHub (error '+(e.message||e)+'). Revisá el token en Actualizar.')}}};
 const pullT=async()=>{let j={};try{const r=await fetch('tmdb.json',{cache:'no-cache'});if(r.ok)j=await r.json()}catch(e){}remote=j;let n=0;for(const k in j)if(tc[k]===undefined||!tc[k]&&j[k]||tc[k]&&j[k]&&!tc[k].m&&j[k].m){tc[k]=j[k];n++}if(n){keep();$('ns').textContent='Ajustes';$('tm').hidden=false;home();draw()}else share()};
-const apply=async btn=>{if(!inb)return;btn.disabled=true;const{p,add,gone}=inb,out=$('ug')&&$('ug').checked?new Set(gone.map(d=>d.id)):new Set();let L=D.filter(d=>!(d.p==p&&out.has(d.id))).map(d=>d.raw),miss=[],n=0;
+const apply=async btn=>{if(!inb)return;btn.disabled=true;const{p,add,gone}=inb,out=$('ug')&&$('ug').checked?new Set(gone.map(d=>d.id)):new Set();const nuevos=new Set(add.map(a=>a[0]));let L=D.filter(d=>!(d.p==p&&(out.has(d.id)||d.x&&nuevos.has(d.id)))).map(d=>d.raw),miss=[],n=0;
  for(const[i,t]of add){n++;$('um').textContent=`Buscando datos: ${n} de ${add.length}`;try{const r=await guess(p,i,t);if(r)L.unshift(r.join('|'));else miss.push(t)}catch(e){miss.push(t)}}
  const txt=L.join('\n');LS.s('cat',txt);LS.s('catt',Date.now());LS.s('catd',new Date().toLocaleDateString('es-AR'));D=parse(txt);by=new Map(D.map(d=>[d.p+d.id,d]));home();draw();
  let m=`Listo: sumé ${add.length-miss.length} y saqué ${out.size}. `;if(miss.length)m+=`Sin datos en TMDB, quedaron afuera: ${esc(miss.join(', '))}. `;

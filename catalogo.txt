@@ -802,3 +802,7 @@ p|0QN5D4WOL27JV3AR9W169JPIXA|LOL: Last One Laughing|2019|s|CR||3.6|i|||
 p|0O2X2TXP3IMEJ0AQU3MCPH8W88|De Viaje Con Los Derbez|2019|s|CR||6.3|i|||
 p|0I5H35HHPY3456HRI7TQO7EKLX|The Expanse|2015|s|DS||8.5|i|||
 p|0MJFK5BDOS4K13C3WBUIB7NY98|The Man in the High Castle|2015|s|DS||7.9|i|s|2021-06-15|
+n|82061938|En nombre de otro|2026|129|TDI||||1|2026-12-16||s
+a|show/your-friends--neighbors/umc.cmc.74o37kzay0yuuub8iumddjsg|Your Friends & Neighbors|2026|2t|DK||||s|||s
+a|movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii|Tenzing|2026|125|DA||||6||2026-10-16|s
+a|movie/a-carpool-karaoke-christmas/umc.cmc.750u3qv5wz0d41pn1v2rvn7oe|A Carpool Karaoke Christmas|2024|59|CUN||||1||2024-12-15|s
