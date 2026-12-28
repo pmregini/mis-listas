@@ -21,7 +21,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 nav{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;gap:6px;padding:10px var(--gut);background:linear-gradient(#0b0a0ce6,#0b0a0c00)}
 nav{overflow-x:auto}nav button{flex:none;height:44px;padding:0 14px;border-radius:22px;font-weight:600;color:#ffffffc9;white-space:nowrap}
 nav button[aria-current=true]{background:#ffffff26;color:#fff}
-nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
+nav .r{margin-left:auto;position:sticky;right:0;background:var(--hot);color:#1a0508}
 #hero{position:relative;height:min(74vh,680px);min-height:470px;overflow:hidden;isolation:isolate}
 #hart{position:absolute;inset:0;z-index:-2}#hart>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:fd .6s}@keyframes fd{from{opacity:0}}
 #hart .flat{background:linear-gradient(100deg,var(--c0),var(--c1))}#hart .flat span{position:absolute;right:max(var(--gut),7vw);top:84px;height:calc(100% - 190px);aspect-ratio:2/3;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0009}#hart .flat svg{width:100%;height:100%}
@@ -41,6 +41,7 @@ nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
 <style>
 .row{margin:0 0 26px}.row h2{margin:0;font-size:20px;font-weight:700}
 .rh{display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut)}.rh button{height:44px;color:var(--dim);font-weight:600;padding:0 6px}
+.rn{display:none}@media(hover:hover) and (pointer:fine){html:not(.tv) .rn{display:inline-flex;gap:6px;margin-right:10px}}.rh .rn button{width:40px;height:40px;padding:0;border-radius:50%;background:var(--up);color:var(--ink);font-size:20px;line-height:1}.rn button:hover{background:#ffffff33}.rn button:disabled{opacity:.3;cursor:default}
 .tr{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:14px var(--gut) 14px;scroll-padding:0 var(--gut);scrollbar-width:none}.tr::-webkit-scrollbar{display:none}
 .card{flex:none;width:var(--cw);padding:0;text-align:left;transition:transform .16s}
 .card:hover,.card:focus{transform:scale(1.05);z-index:2}
@@ -58,6 +59,7 @@ nav .r{margin-left:auto;background:var(--hot);color:#1a0508}
 <style>
 #exp{padding:74px var(--gut) 40px;min-height:100%}
 #chips{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 14px;scrollbar-width:none}#chips button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--up);font-weight:600}#chips button span{color:var(--dim);font-weight:500;margin-left:6px}#chips button[aria-pressed=true]{background:#fff;color:#111}#chips button:disabled{opacity:.35}
+@media(min-width:760px){#chips{flex-wrap:wrap;overflow:visible}}@media(max-width:759px){#chips{margin-right:calc(-1*var(--gut));padding-right:var(--gut);-webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000)}}
 #flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 #flt input,#flt select{width:100%;height:46px;padding:0 12px;border-radius:10px;border:1px solid #ffffff2b;background:var(--up);font-size:16px}
 #cnt{display:flex;align-items:center;gap:14px;margin:16px 0 12px;font-size:20px;font-weight:700}#cnt button{height:44px;color:var(--dim);font-weight:600;font-size:16px}
@@ -1008,7 +1010,7 @@ const home=()=>{const inc=D.filter(d=>d.av=='i'),kind=(l,v)=>l.filter(d=>v=='p'?
  {t:'Argentinas',f:()=>mix(inc.filter(d=>d.c=='AR')),q:{co:'AR'}},
  {t:'Películas de hasta 95 minutos',f:()=>mix(inc.filter(d=>d.min&&d.min<=95)),q:{ti:'k'}},{t:'Series para un fin de semana',f:()=>mix(inc.filter(d=>d.sh)),q:{ti:'c'}},g('T'),g('C'),g('K'),g('A'),g('X'),g('S'),g('O'),g('M'),g('P'),g('V'),{t:'En Disney+',f:()=>mix(D.filter(d=>d.p=='d')),q:{pl:'d'}},{t:'En Apple TV',f:()=>mix(D.filter(d=>d.p=='a')),q:{pl:'a'}},g('U'),g('N')]
  .map(r=>r.k?{...r,v:LS.g('v_'+r.k)=='s'?'s':'p'}:r).filter(r=>r.k||pick(r).length>2);
- $('rows').innerHTML=R.map((r,i)=>`<section class="row" aria-label="${r.t}"><div class="rh"><span><h2>${r.t}</h2>${r.k?`<span class="seg" role="group" aria-label="${r.t}">${[['p','Películas'],['s','Series']].map(([v,n])=>`<button data-v="${v}" data-i="${i}" aria-pressed="${r.v==v}">${n}</button>`).join('')}</span>`:''}</span><button data-r="${i}" aria-label="Ver todo: ${r.t}">Ver todo</button></div><div class="tr">${pick(r).slice(0,20).map(card).join('')}</div></section>`).join('');
+ $('rows').innerHTML=R.map((r,i)=>`<section class="row" aria-label="${r.t}"><div class="rh"><span><h2>${r.t}</h2>${r.k?`<span class="seg" role="group" aria-label="${r.t}">${[['p','Películas'],['s','Series']].map(([v,n])=>`<button data-v="${v}" data-i="${i}" aria-pressed="${r.v==v}">${n}</button>`).join('')}</span>`:''}</span><span><span class="rn"><button data-n="-1" disabled aria-label="Anteriores: ${r.t}">‹</button><button data-n="1" aria-label="Siguientes: ${r.t}">›</button></span><button data-r="${i}" aria-label="Ver todo: ${r.t}">Ver todo</button></span></div><div class="tr">${pick(r).slice(0,20).map(card).join('')}</div></section>`).join('');
  watch($('rows'));deck();fill();
  const c=p=>D.filter(d=>d.p==p).length;$('fd').textContent=`${D.length} títulos: ${Object.keys(P).map(p=>c(p)+' en '+P[p][0]).join(', ')}. ${LS.g('catd')&&EXT?'Actualizado el '+LS.g('catd'):'Foto del 27 de diciembre de 2026'}, sin lo que ya viste ni lo que dejó de estar disponible.`;
  $('co').innerHTML='<option value="">Cualquier origen</option>'+Object.keys(C).map(k=>[k,D.filter(d=>d.c==k).length]).filter(x=>x[1]).sort((a,b)=>(b[0]=='AR')-(a[0]=='AR')||b[1]-a[1]).map(([k,n])=>`<option value="${k}">${C[k]} (${n})</option>`).join('')};
@@ -1073,6 +1075,7 @@ const pull=()=>{const u=LS.g('src')||SRC;if(APP&&u)APP.fetch(u)};
 document.addEventListener('click',e=>{const t=e.target,c=t.closest('.card'),a=t.closest('a[data-o]'),r=t.closest('[data-r]'),g=t.closest('#chips button');
  if(a&&APP){e.preventDefault();APP.open(a.dataset.o,a.href);return}
  if(t.closest('[data-info]')){show(cur);return}const s=t.closest('[data-s]'),v=t.closest('[data-v]');if(s){slide(+s.dataset.s);spin();return}if(v){const r=R[v.dataset.i];r.v=v.dataset.v;LS.s('v_'+r.k,r.v);for(const b of v.parentNode.children)b.setAttribute('aria-pressed',b==v);track(+v.dataset.i);return}
+ const nx=t.closest('[data-n]');if(nx){const el=nx.closest('.row').querySelector('.tr');el.scrollBy({left:nx.dataset.n*el.clientWidth*.85,behavior:'smooth'});return}
  if(t.closest('[data-paste]')){navigator.clipboard.readText().then(x=>{$('ut').value=x;review(x)}).catch(()=>{$('um').textContent='El navegador no me dejó leer el portapapeles. Pegala en el recuadro.';$('ut').focus()});return}if(t.closest('[data-apply]')){apply(t.closest('[data-apply]'));return}if(t.closest('[data-tok]')){saveTok();return}
  if(c)show(by.get(c.dataset.k));else if(r){const x=R[r.dataset.r];open(x.k?{...x.q,ti:x.v}:x.q)}else if(g){const k=g.dataset.g;sel.has(k)?sel.delete(k):sel.add(k);draw()}
  else if(t.closest('[data-x]')||t===$('dlg'))hide();else if(t.closest('[data-again]'))rnd();
@@ -1093,6 +1096,7 @@ const move=k=>{const a=document.activeElement,L=foc();if(!L.includes(a)){L[0]?.f
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('dlg').hidden){hide();return}if(!/^Arrow/.test(e.key))return;const t=e.target;
  if(t.tagName=='INPUT'&&/Left|Right/.test(e.key))return;if(t.tagName=='SELECT'&&!APP)return;e.preventDefault();document.documentElement.classList.add('tv');move(e.key)});
 document.addEventListener('pointermove',e=>{if(!APP&&e.movementX)document.documentElement.classList.remove('tv')},{passive:true});
+document.addEventListener('scroll',e=>{const el=e.target;if(!el.classList?.contains('tr'))return;const b=el.closest('.row')?.querySelectorAll('.rn button');if(b?.length){b[0].disabled=el.scrollLeft<8;b[1].disabled=el.scrollLeft+el.clientWidth>el.scrollWidth-8}},{capture:true,passive:true});
 window.goBack=()=>{if(!$('dlg').hidden){hide();return true}if($('home').hidden){view('home');$('nh').focus();return true}if(scrollY>200){scrollTo(0,0);$('nh').focus();return true}return false};
 
 if(WEB)$('nu').hidden=false;if(EXT){$('ns').hidden=false;if(!key)$('ns').textContent='Activar pósters';$('tm').hidden=!key}
