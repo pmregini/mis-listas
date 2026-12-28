@@ -634,7 +634,7 @@ d|90d8592f-f874-44b0-b962-582c3dbe45b3|Lazos Perversos|2013|100|T||||||
 d|21e70fbf-6a51-41b3-88e9-f111830b046c|Orville: Nave Interestelar|2022|3t|CD||||s||
 d|f4a78966-fc35-47ef-b848-a57c5fea4b9d|Scream Queens|2016|2t|CX||||||
 d|a9225ae9-a730-4abf-be8d-f99325063955|Jungle Cruise|2021|130|AC||||||
-d|8799f3bc-ac02-40ec-b7a2-174d51450d31|Los nuevos mutantes|2020|97|AS||||||
+d|8799f3bc-ac02-40ec-b7a2-174d51450d31|Los nuevos mutantes|2020|97|AS||||3||
 d|6458da6b-6e9c-4507-87bf-0d8a3e04997d|Noelle|2019|108|CSN||||||
 d|de74ae59-f19a-4eb7-b6e6-ca180fe08b14|El juego que hizo historia|2005|122|PV||||||
 d|04dc9396-b3ac-418b-9d32-c0923b1f2821|Un golpe de talento|2014|126|DV||||||
@@ -923,7 +923,26 @@ p|0MJFK5BDOS4K13C3WBUIB7NY98|The Man in the High Castle|2015|s|DS||7.9|i|s|2021-
 n|82061938|En nombre de otro|2026|129|TDI||||1|2026-12-16||s
 a|show/your-friends--neighbors/umc.cmc.74o37kzay0yuuub8iumddjsg|Your Friends & Neighbors|2026|2t|DK||||s|||s
 a|movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii|Tenzing|2026|125|DA||||6||2026-10-16|s
-a|movie/a-carpool-karaoke-christmas/umc.cmc.750u3qv5wz0d41pn1v2rvn7oe|A Carpool Karaoke Christmas|2024|59|CUN||||1||2024-12-15|s</script>
+a|show/trying/umc.cmc.6muy4la7lj1omu5nci4bt2m66|Trying|2026|5t|C||||s|||s
+a|movie/mayday/umc.cmc.shin43vzfoz3h4ggx41z8rf|Mayday|2026|110|AC||||40||2026-09-04|s
+a|show/silo/umc.cmc.3yksgc857px0k0rqe5zd4jice|Silo|2024|s|SA||||s|||s
+a|movie/eternity/umc.cmc.4dlymcfscta2oo4u1whkzaqpl|Eternity|2025|114|MC||||12||2025-11-26|s
+a|show/monarch-legacy-of-monsters/umc.cmc.62l8x0ixrhyq3yaqa5y8yo7ew|Monarch: Legacy of Monsters|2023|2t|SA||||s||2023-11-17|s
+a|show/platonic/umc.cmc.y7bc18x7co813l8i2tlsyb4l|Platonic|2023|2t|C||||s||2023-05-24|s
+a|show/invasion/umc.cmc.70b7z97fv7azfzn5baqnj88p6|Invasion|2023|3t|ST||||s|||s
+a|show/stick/umc.cmc.52w04zy67tiv11p8xvbc57wmc|Stick|2025|2t|CP||||s||2025-06-04|s
+a|show/the-afterparty/umc.cmc.5wg8cnigwrkfzbdruaufzb6b0|The Afterparty|2022|2t|CI||||s||2022-01-28|s
+a|show/acapulco/umc.cmc.8xrkg9zywke7g6a9ahmvpr3l|Acapulco|2024|4t|CM||||s|||s
+a|show/hijack/umc.cmc.1dg08zn0g3zx52hs8npoj5qe3|Hijack|2023|2t|TD||||s||2023-06-28|s
+a|show/for-all-mankind/umc.cmc.6wsi780sz5tdbqcf11k76mkp7|For All Mankind|2019|5t|DS||||s||2019-11-01|s
+d|e34f44ef-ccb7-4e58-bf33-39715e642cff|The Pursuit: F1 Academy|2026|43|OP||||59|||s
+d|603f4beb-0874-4de6-9687-951bc5fecc82|Somos así: La serie de "Nadie dice nada"|2026|1t|C||||s|||s
+d|40e66186-26fe-483f-ad09-4f6b4a6b8122|Alerta aeropuerto|2020|6t|OK||||s|||s
+d|4d12671a-f0ad-4c3f-8526-09ae6772390b|Taylor Swift: The Eras Tour, The Final Show|2025|208|U||||71|||s
+d|e01d2440-1ddc-4c1c-a458-f5e8cc54d7fc|Popstars|2026|1t|RU||||s|||s
+d|13988f84-f1c8-40dd-a73c-4e71ab4bbe63|The Dropout|2022|1t|DV||||s|||s
+d|4d9ad5b3-6925-4e94-9b0b-49b9f8cf81f2|El paciente|2022|1t|DT||||s|||s
+h|show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb|El Ensayo|2022|s|C||||s|||s</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1013,7 +1032,7 @@ let R=[];
 const pick=r=>r.k?r.f(r.v):r.f();
 const track=i=>{const el=$('rows').children[i]?.querySelector('.tr');if(!el)return;const f=el.contains(document.activeElement);el.innerHTML=pick(R[i]).slice(0,20).map(card).join('');el.scrollLeft=0;watch(el);if(f)el.querySelector('.card')?.focus({preventScroll:true})};
 const home=()=>{const own=D.filter(d=>!d.x),inc=own.filter(d=>d.av=='i'),kind=(l,v)=>l.filter(d=>v=='p'?d.mov:!d.mov),g=k=>({t:G[k],f:()=>mix(inc.filter(d=>d.g.includes(k))),q:{g:k}});
- R=[{t:'Seguir viendo',f:()=>D.filter(d=>d.w).sort((a,b)=>b.lw.localeCompare(a.lw)||pct(b)-pct(a)),q:{ti:'w',or:'lw'}},
+ R=[{t:'Seguir viendo',f:()=>D.filter(d=>d.w).sort((a,b)=>b.lw.localeCompare(a.lw)),q:{ti:'w',or:'lw'}},
  {t:'Últimos estrenos',k:'est',f:v=>kind(inc,v).sort((a,b)=>when(b).localeCompare(when(a))||a.s.localeCompare(b.s)),q:{or:'y'}},
  {t:'Mejor puntuadas',k:'mej',f:v=>kind(inc,v).filter(rt).sort((a,b)=>rt(b)-rt(a)),q:{or:'im'}},
  {t:'Argentinas',f:()=>mix(inc.filter(d=>d.c=='AR')),q:{co:'AR'}},
