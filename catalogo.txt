@@ -223,7 +223,6 @@ n|81087583|Cien años de soledad|2026|2t|DH|CO|||
 n|81094755|Sophie: Un asesinato en West Cork|2021|mini|KO|GB|||
 n|81095069|Medicina letal|2023|mini|D||||
 n|81095387|El Reino|2023|2t|D|AR|||s
-n|81098494|Misión de rescate 2|2023|123|A||||89
 n|81108061|Bosque adentro|2020|6e|DTKI|PL|||s
 n|81112336|El club de la medianoche|2022|10e|DXIJ||||s
 n|81113742|Clark|2022|mini|CDTKV|SE|||
@@ -275,8 +274,6 @@ n|81289581|Quédate cerca|2021|mini|DTKI|GB|||s
 n|81292539|Sé dócil: Oración y obediencia|2022|mini|KO||||
 n|81298614|Conversaciones con asesinos: Las cintas de John Wayne Gacy|2022|3e|KO||||s
 n|81301595|El astronauta|2024||ADS||||
-n|81305096|Familia revuelta|2023|105|CF||||89
-n|81305952|La mujer de la casa de enfrente de la chica en la ventana|2022|mini|CDI||||s
 n|81306170|El cuerpo en llamas|2023|8e|DTKIV|ES|||
 n|81307163|MH370: El avión que desapareció|2023|3e|O|GB|||s
 n|81317320|Ruido de fondo|2022||CD||||
@@ -309,7 +306,6 @@ n|81478080|Entrevías|2024|4t|D|ES|||
 n|81478910|La hija oscura|2021||D||||
 n|81483306|Tin & Tina|2023||TX|ES|||
 n|81483318|Una nueva jugada|2026|2t|CP||||
-n|81483977|La masacre de Texas|2022|83|X||||89
 n|81484069|A través de mi ventana 3: A través de tu mirada|2024||MJ|ES|||
 n|81486332|Heartland|2026|113|DTUI||||
 n|81488262|Elige o muere|2022||TX|GB|||
@@ -395,7 +391,6 @@ n|81759464|Asesinato para principiantes|2026|2t|DTKIJ|GB|||s
 n|81764371|Gente que conocemos en vacaciones|2026||CM||||
 n|81764466|Matt Rife: Lucid - A Crowd Work Special|2024|54|C||||25
 n|81766198|Los festivos caballeros|2024||CMN||||
-n|81768525|Máquina de guerra|2026|109|ASB||||89
 n|81769165|Entre las llamas: La hija perdida|2024|2e|KO||||
 n|81776703|Guerra civil|2024||DT||||
 n|81780623|TYSON|2026|mini|OP||||
@@ -410,7 +405,6 @@ n|81929201|Michael Jackson: El veredicto|2026|3e|KO||||
 n|81930855|Olivia Rodrigo: GUTS World Tour|2024|104|U||||32
 n|81936724|Nonnas|2025|114|CDV||||35
 n|81947561|Más allá de la sociedad|2026|mini|OH|ES|||
-n|81987029|Felicidades|2026||C|AR|||
 n|82004845|La galerista|2026||C||||
 n|82054606|Las nuevas desventuras de Cliff Booth|2026||CDT||||
 n|82068293|Monstruo: La historia de Lizzie Borden|2026|8e|DXKH||||
@@ -498,6 +492,10 @@ n|81674327|Papás a la antigua|2023||C||||
 n|81699152|Manual para señoritas|2025|8e|CDMH|ES|||
 n|81727408|Problemas...|2024||ACK|SE|||
 n|81749717|Las maldiciones|2025|mini|DT|AR|||
+n|80227160|Juegos locales|2020|8e|OP||||
+n|80994937|Beckett|2021||AT|IT|||
+n|81011660|Biohackers|2021|2t|DTS|DE|||
+n|81353946|El asesino de mi hija|2022|83|KO||||
 d|16ad5664-1735-45d6-bbd4-b5bfb333fa57|La guerra de los últimos|2026|120|AS||||
 d|57f384c2-1aef-47fe-8186-a0caf2d20ef9|Traficantes|2023|6t|RO||||s
 d|63e190ea-0475-4945-a720-0bfc9d5b55ea|Me he hecho viral|2023|97|C||||
@@ -570,7 +568,6 @@ p|0K50UKMPUYMBHQJ4QVK6L0AICH|The Wrecking Crew|2026|124|AC||6.4|i|
 p|0J3OTXT8UOJYNZIXZD124RR3O3|Dangerous Animals|2025|98|TX||6.4|i|
 p|0QXKDU7TMYMKAP9XCXB5GM5FUE|The Better Sister|2025|s|DT||7.0|i|
 p|0JKKOQWF31AEB8SVLTZYJ5VXFI|Elevation|2024|87|AS||5.7|i|
-p|0IB8U8AXJCFJ4WDD830GESW8A5|War of the Worlds|2025|89|TS||2.4|i|89
 p|0QIL5S0RZBAN7ZBUXDOHJ6HQNL|Zombies: Sombras en el Bosque|2007|94|X||5.0|i|
 p|0K6Y1PYWXCWZ9Y0N15O0BXPJ06|The Calendar Killer|2025|94|DT||5.5|i|
 p|0NXJM3IHB295GTSRMBUTF5POVW|Message in a Bottle|2025|126|AC||6.2|i|
@@ -634,7 +631,6 @@ p|0PCPWTWDQTK4F7SI9TN6JLPS5M|Spiral: From the Book of Saw|2021|88|TX||5.2|c|
 p|0PR0RWY7TUL1O4TKSH1M1AFO28|The Dry|2022|112|DT||6.8|i|
 p|0S5PKYG1NNYNKNO3V9WVDCTSVY|Gold (2022)|2022|92|DT||5.4|i|
 p|0REVMD2ZQD2V9HE9DPSJ0204BG|The Unbearable Weight of Massive Talent|2022|99|AC||7.0|c|
-p|0FNGDX0ZN4Z4N22QQLWTZ4WHG7|Meet Cute|2022|89|CM||5.7|i|88
 p|0UAV85YRK9UTR6SRXQMLMAFXIS|Triangle of Sadness|2023|141|CD||7.2|i|
 p|0NZXSSZ3NEBMDRYCNMII68FUGF|Everything Everywhere All At Once|2022|133|AC||7.7|i|
 p|0T9T66NERYD9X0JZAOABMXIQDO|On a Wing and a Prayer|2023|97|DT||5.5|i|
