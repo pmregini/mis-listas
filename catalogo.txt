@@ -55,7 +55,6 @@ n|80114988|GLOW|2019|3t|CDP||||||
 n|80115857|The Discovery|2017||DSMI||||||
 n|80117470|13 Reasons Why|2020|4t|DIJ||||s|2025-03-30|
 n|80117485|Amigos de la universidad|2019|2t|CM||||||
-n|80117540|Atypical|2021|4t|CDJ||||s|2025-07-07|
 n|80117545|American Vandal|2018|2t|CKOJ||||||
 n|80117557|Mesías|2020|10e|DT||||||
 n|80117803|Cómo criar a un superhéroe|2019|2t|DF||||||
@@ -63,7 +62,6 @@ n|80119426|Dirk Gently's Holistic Detective Agency|2018|2t|ACSKI||||||
 n|80121349|Van Helsing|2021|5t|ADXS||||||
 n|80127559|Justin Timberlake and the Tennessee Kids|2016|90|U||||33|2023-10-07|
 n|80133335|¡Llama a mi agente!|2021|4t|CD|FR|||||
-n|80134431|The Cloverfield Paradox|2018||AS||||||
 n|80134526|Fe de etarras|2017||C|ES|||||
 n|80135710|La cabaña|2017||D||||||
 n|80150243|Rápidos y furiosos 8|2017||A||||||
@@ -77,12 +75,10 @@ n|80161497|The Toys That Made Us|2019|3t|OR||||s|2020-11-13|
 n|80164456|La niñera|2017|85|CXJ||||||
 n|80168079|Ícaro|2017||KOP||||||
 n|80171659|Hasta el hueso|2017||D||||||
-n|80173176|El guardián invisible|2017||TKI|ES|||||
 n|80173606|El autor|2017||CD|ES|||||
 n|80174451|Los dos papas|2019||DV||||||
 n|80175798|El Irlandés|2019||D||||||
 n|80178974|Navidad en El Camino|2017||CDN||||||
-n|80179905|Insatiable|2019|2t|CDJ||||s|2024-06-29|
 n|80180182|Norsemen|2020|3t|C|NO|||||
 n|80184100|Set It Up: El plan imperfecto|2018||CM||||||
 n|80185171|Collateral|2018|mini|DTK|GB|||||
@@ -92,7 +88,6 @@ n|80190859|Legítimo rey|2018||ADHBV||||||
 n|80191608|El fotógrafo de Mauthausen|2018||DV|ES|||||
 n|80195367|Beirut|2018||ADK||||||
 n|80196382|The A List|2021|2t|DIJ|GB|||||
-n|80197462|Daybreak|2019|10e|ACXJ||||||
 n|80197526|Sex Education|2023|4t|CDJ|GB|||s|2025-07-07|
 n|80197989|The Society|2019|10e|DJ||||s|2020-06-05|
 n|80198208|Gentefied|2021|2t|CD||||||
@@ -120,7 +115,6 @@ n|80210361|Chambers|2019|10e|XIJ||||||
 n|80210932|22 de julio|2018|143|DTKV||||71|2026-04-27|
 n|80212986|Valeria|2025|4t|CDM|ES|||||
 n|80216200|Kate|2021||A||||||
-n|80216888|El Eternauta|2025|6e|ADS|AR|||s|2025-05-30|2025-04-30
 n|80217779|Marianne|2019|8e|DX|FR|||s|2020-08-18|
 n|80218448|How to Sell Drugs Online (Fast)|2025|4t|CDKJ|DE|||||
 n|80219707|Muertos para mí|2022|3t|CD||||s|2025-09-30|
@@ -131,7 +125,6 @@ n|80221223|Buenos días, Verônica|2024|3t|TKI|BR|||||
 n|80221584|Bikram: Yogui, gurú, depredador|2019||KO||||||
 n|80223050|Olvidado|2017||DTKI|KR|||||
 n|80223989|El mundo oculto de Sabrina|2020|4p|XSJ||||||
-n|80225954|Casi feliz|2022|2t|C|AR|||s|2022-04-26|
 n|80227090|I Am Mother|2019||TS|AU|||||
 n|80227556|Fangio: El hombre que domaba las máquinas|2020||OPH|AR|||||
 n|80231903|Ocultos por la Luna|2019||DTSK||||||
@@ -139,7 +132,6 @@ n|80232926|Ragnarök|2023|3t|DSIJ||||s|2023-09-06|
 n|80233374|Nuevo sabor a cereza|2021|mini|DX||||||
 n|80233441|The Staircase|2018|mini|KOI|FR|||s|2020-11-29|
 n|80236314|Misión: Imposible - Repercusión|2018||AK||||||
-n|80237905|En la hierba alta|2019||X||||||
 n|80238357|La orden secreta|2020|2t|DXSIJ||||||
 n|80238565|Derry Girls|2020|3t|CJ|GB|||||
 n|80239866|Dulces magnolias|2026|5t|DM||||||
@@ -172,7 +164,6 @@ n|80998491|After Life: Más allá de mi mujer|2022|3t|CD|GB|||||
 n|81002196|Rebeca|2020||DTMIH|GB|||||
 n|81002370|Cobra Kai|2024|6t|ACD||||s|2025-02-22|
 n|81004276|Bumblebee|2018|115|AS||||10|2026-09-11|
-n|81004797|Hogar|2020||T|ES|||||
 n|81006953|Rompan todo: La historia del rock en América Latina|2020|mini|OUH||||||
 n|81008221|El camino de la noche|2021|2t|DTS|BE|||s|2024-04-22|
 n|81008269|El gran terremoto|2018||ADT|NO|||||
@@ -192,7 +183,6 @@ n|81033361|El desorden que dejas|2020|mini|DTIJ|ES|||s|2020-12-21|
 n|81034677|La corazonada|2020||DTK|AR|||||
 n|81034775|Falsa identidad|2020|2t|DTK||||||
 n|81034865|Ava|2020|97|AD||||19|2021-03-01|
-n|81037371|Emily en París|2026|6t|CDM||||s|2024-08-17|
 n|81037871|Dash y Lily|2020|8e|CDMJN||||||
 n|81038410|Madre/Androide|2022||TS||||||
 n|81038963|La vieja guardia|2020||A||||||
@@ -204,6 +194,7 @@ n|81041495|Mosul|2020||ADBV||||||
 n|81043160|Elize Matsunaga: Érase una vez un crimen|2021|mini|KO|BR|||||
 n|81045557|Mentiras peligrosas|2020||T||||||
 n|81046937|Fuimos canciones|2021||CM|ES|||||
+n|81048729|La apariencia de las cosas|2021||X||||||
 n|81050786|Esto es pop|2021|8e|OU||||||
 n|81053209|Buscando...|2018||DTI||||||
 n|81058435|Isi y Ossi|2020||CM|DE|||||
@@ -251,7 +242,6 @@ n|81194110|A mi altura 2|2022|101|CMFJ||||44|2022-02-28|
 n|81198239|Accidente nuclear|2022|mini|OH||||||
 n|81203335|El cadáver|2020||DX|NO|||||
 n|81207977|Nadie|2021||AT||||||
-n|81211710|Bienvenidos a Edén|2023|2t|DS|ES|||s|2023-06-04|
 n|81215172|La familia perfecta|2022||C|ES|||||
 n|81218409|Todos los días la misma noche|2023|mini|D|BR|||||
 n|81219821|A 1000 km de la Navidad|2021||CMN|ES|||||
@@ -307,7 +297,7 @@ n|81478910|La hija oscura|2021||D||||||
 n|81483306|Tin & Tina|2023||TX|ES|||||
 n|81483318|Una nueva jugada|2026|2t|CP||||||2025-02-27
 n|81484069|A través de mi ventana 3: A través de tu mirada|2024||MJ|ES|||||2024-02-23
-n|81486332|Heartland|2026|113|DTUI||||||2026-11-13
+n|81486332|Heartland|2026|113|DTUI||||3|2026-11-30|2026-11-13
 n|81488262|Elige o muere|2022||TX|GB|||||
 n|81495803|El silencio|2023|6e|DTI|ES|||s|2023-11-19|
 n|81504326|Corte en el tiempo|2024|91|TXSJ||||35|2024-11-23|2024-10-30
@@ -350,7 +340,6 @@ n|81673050|El viudo: Hasta que la muerte nos separe|2026||KO||||||2026-09-30
 n|81678043|Mi padre, el asesino BTK|2025||KO||||||2025-10-10
 n|81682509|Luna de miel con mamá|2025||C|FR|||||2025-02-12
 n|81684762|El Monstruo de Florencia|2025|mini|DTKIV|IT|||||2025-10-22
-n|81685878|America's Sweethearts: Las cheerleaders de los Dallas Cowboys|2026|3t|ORP||||s|2026-06-19|2024-06-20
 n|81687868|Kaulitz y Kaulitz|2026|3t|RU|DE|||||2024-06-25
 n|81689277|En el barro|2026|2t|ADK|AR|||||2025-08-14
 n|81695311|El Halcón|2026|10e|CP||||||2026-07-16
@@ -405,7 +394,6 @@ n|81929201|Michael Jackson: El veredicto|2026|3e|KO||||||2026-06-03
 n|81930855|Olivia Rodrigo: GUTS World Tour|2024|104|U||||32|2026-09-10|2024-10-29
 n|81936724|Nonnas|2025|114|CDV||||35|2026-03-16|2025-05-09
 n|81947561|Más allá de la sociedad|2026|mini|OH|ES|||||2026-12-18
-n|81987029|Felicidades|2026||C|AR|||||2026-12-18
 n|82004845|La galerista|2026||C||||||2026-12-04
 n|82054606|Las nuevas desventuras de Cliff Booth|2026||CDT||||||2026-12-23
 n|82068293|Monstruo: La historia de Lizzie Borden|2026|8e|DXKH||||||2026-09-17
@@ -447,7 +435,6 @@ n|80244708|Cuando los ángeles duermen|2018||DT|ES|||||
 n|80245076|Su último deseo|2020||DT||||||
 n|80990609|El vecino|2021|2t|C|ES|||s|2021-05-29|
 n|80992775|La Revolución|2020|8e|ADXH|FR|||||
-n|80993062|The I-Land|2019|mini|ADTS||||||
 n|80997687|Drácula|2020|3e|DXH|GB|||||
 n|81000389|Las del hockey|2019|13e|CDPJ|ES|||||
 n|81005150|Si supieras|2020||CDMJ||||||
@@ -497,6 +484,54 @@ n|80227160|Juegos locales|2020|8e|OP||||||
 n|80994937|Beckett|2021||AT|IT|||||
 n|81011660|Biohackers|2021|2t|DTS|DE|||||
 n|81353946|El asesino de mi hija|2022|83|KO||||||
+n|80044093|Team Foxcatcher|2016|91|OPKV||||||
+n|80049714|Master of None|2021|3t|DC||||||
+n|80057691|XOXO: La fiesta interminable|2016|92|UD||||||
+n|80099656|Frontier|2018|3t|DAH|CA|||||
+n|80117833|Bebés|2020|2p|O|GB|||s|2020-03-08|
+n|80158670|Jeff Dunham: Relative Disaster|2017|70|C||||||
+n|80168029|Bajo la piel de lobo|2018|110|DH|ES|||24|2018-09-06|
+n|80171561|Shot in the Dark|2017|8e|RO||||||
+n|80178724|Cómo vivir contigo mismo|2019|8e|DC||||||
+n|80182951|Asesino: Misión venganza|2017|111|AT||||||
+n|80187030|El proyecto Williamson|2018|mini|OKV||||||
+n|80195378|Lo que vi|2021|3t|RX||||||
+n|80198508|Chicas con pelotas|2019|77|CX|FR|||||
+n|80211576|First Team: Juventus|2018|2t|OP|IT|||s|2018-02-18|
+n|80215997|100 humanos|2020|8e|O||||||
+n|80221210|Hermandad|2022|2t|DK|BR|||||
+n|80231658|Los cuentos de Nick|2019|2p|CDF||||||
+n|80242819|Akelarre|2021|92|DH|ES|||||
+n|80245103|Halston|2021|mini|DV||||||
+n|80992997|Song Exploder|2020|2t|UO||||s|2021-01-01|
+n|81000365|Los chicos de la banda|2020|122|D||||||
+n|81001036|Get Even|2020|10e|DJ|GB|||||
+n|81003028|Reality Z|2020|10e|X|BR|||s|2020-07-19|
+n|81004814|BONDING|2021|2t|DC||||||
+n|81011957|Temporada de secretos|2019|mini|D|DE|||||
+n|81017316|Grita, te estamos filmando|2021|2t|RCX||||||
+n|81018455|Serpiente de cascabel|2019|85|XI||||||
+n|81019775|The Liberator|2020|4e|DAB||||||
+n|81019792|Bloodride|2020|6e|X|NO|||||
+n|81050375|Paradise en llamas|2019|40|OV||||||
+n|81060149|La chica que amaba a los caballos|2020|104|D||||||
+n|81075958|Equinox|2020|6e|IT|DK|||||
+n|81078393|Moxie|2021|111|DCJ||||||
+n|81079914|El baile|2020|132|CU||||||
+n|81113929|Boda o hipoteca|2021|10e|RM||||||
+n|81144153|Mira, la chica del tren|2021|120|TI|IN|||||
+n|81215555|Haunted: Latinoamérica|2021|5e|RX|MX|||||
+n|81256675|Rumbo al infierno|2024|2t|IDS|KR|||||
+n|81281864|El idiota preferido de Dios|2022|8e|CS||||||
+n|81287254|Un viaje pesado|2021|86|C||||||
+n|81298682|Milagro azul|2021|96|FDV||||||
+n|81393268|La burbuja|2022|126|C||||||
+n|81406326|Guía para la familia perfecta|2021|102|DC|CA|||||
+n|81428383|Todos quieren salvarse|2024|2t|D|IT|||||
+n|81441399|La señal|2024|mini|DIS|DE|||s|2024-03-12|
+n|81507734|La Brea|2022|14e|DSA||||||
+n|81517758|De rockstar a asesino: El caso Cantat|2025|mini|KO|FR|||s|2025-04-01|
+n|81635888|Zombiverso|2024|2t|RC|KR|||s|2023-08-15|
 d|16ad5664-1735-45d6-bbd4-b5bfb333fa57|La guerra de los últimos|2026|120|AS||||||
 d|57f384c2-1aef-47fe-8186-a0caf2d20ef9|Traficantes|2023|6t|RO||||s||
 d|63e190ea-0475-4945-a720-0bfc9d5b55ea|Me he hecho viral|2023|97|C||||||
