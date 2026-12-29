@@ -312,7 +312,7 @@ n|81041495|Mosul|2020||ADBV||||||
 n|81043160|Elize Matsunaga: Érase una vez un crimen|2021|mini|KO|BR|||||
 n|81045557|Mentiras peligrosas|2020||T||||||
 n|81046937|Fuimos canciones|2021||CM|ES|||||
-n|81048729|La apariencia de las cosas|2021||X||||||
+n|81048729|La apariencia de las cosas|2021|121|X||||||
 n|81050786|Esto es pop|2021|8e|OU||||||
 n|81053209|Buscando...|2018||DTI||||||
 n|81058435|Isi y Ossi|2020||CM|DE|||||
@@ -992,7 +992,7 @@ const WEB=!APP&&(location.protocol=='file:'||/\.github\.io$|^localhost$/.test(lo
 const G={D:'Drama',T:'Suspenso',C:'Comedia',K:'Crimen',A:'Acción y aventura',X:'Terror',O:'Documental',S:'Ciencia ficción y fantasía',M:'Romance',I:'Misterio',J:'Adolescentes',P:'Deportes',V:'Hechos reales',H:'Época e historia',U:'Música',F:'Familiar',R:'Reality',N:'Navidad',B:'Bélicas'};
 const P={n:['Netflix','https://www.netflix.com/title/','#c8101c'],p:['Prime Video','https://www.primevideo.com/detail/','#0a6fd6'],d:['Disney+','https://www.disneyplus.com/es-419/browse/entity-','#0f3fb8'],a:['Apple TV','https://tv.apple.com/us/','#4a4a50'],h:['HBO Max','https://www.hbomax.com/','#6b2bd9']};
 const url=d=>P[d.p][1]+(d.p=='h'&&!/\//.test(d.id)?'movie/':'')+d.id;
-const C={GB:'Reino Unido',ES:'España',AR:'Argentina',DE:'Alemania',FR:'Francia',MX:'México',SE:'Suecia',IT:'Italia',NO:'Noruega',BR:'Brasil',KR:'Corea',PL:'Polonia',AU:'Australia',DK:'Dinamarca',CO:'Colombia',CL:'Chile',IE:'Irlanda',IL:'Israel',BE:'Bélgica',PH:'Filipinas'};
+const C={GB:'Reino Unido',ES:'España',AR:'Argentina',DE:'Alemania',FR:'Francia',MX:'México',SE:'Suecia',IT:'Italia',NO:'Noruega',BR:'Brasil',KR:'Corea',PL:'Polonia',AU:'Australia',DK:'Dinamarca',CO:'Colombia',CL:'Chile',IE:'Irlanda',IL:'Israel',BE:'Bélgica',PH:'Filipinas',CA:'Canadá',IN:'India'};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hash=s=>{let x=7;for(const c of s)x=(x*31+c.codePointAt(0))%1000003;return x};
 const okData=t=>/^[npdah]\|/.test(t||'')&&t.split('\n').length>20;
