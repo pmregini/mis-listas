@@ -89,6 +89,28 @@ nav .r{margin-left:auto;position:sticky;right:0;background:var(--hot);color:#1a0
 #set label{display:block;margin:14px 0 4px;color:var(--dim)}#set input{width:100%;height:46px;border-radius:10px;border:1px solid #ffffff2b;background:#0b0a0c;padding:0 12px;font-size:16px}
 footer{padding:10px var(--gut) 40px;color:var(--dim);font-size:14px}footer p{max-width:80ch;margin:0 0 6px}
 </style>
+<style>
+/* Tele: el WebView mide unos 960x540, así que todo va más chico */
+html.tv{--cw:112px;--gut:40px}
+.tv body{font-size:13px}
+.tv .btn{height:34px;padding:0 15px;border-radius:17px}
+.tv nav{padding:8px var(--gut);gap:4px}.tv nav button{height:32px;padding:0 12px;border-radius:16px}
+.tv #hero{height:292px;min-height:0}.tv #hin{width:min(430px,56%);bottom:20px}.tv #hero h1{font-size:36px;margin-bottom:6px}
+.tv #hs{font-size:12.5px;margin-bottom:11px;-webkit-line-clamp:2}.tv .meta{margin-bottom:10px}.tv .acts{gap:8px}
+.tv #hart .flat span{top:52px;height:calc(100% - 118px);border-radius:10px}
+.tv #dots{bottom:20px;gap:6px}.tv #dots button{width:32px;border-radius:4px}
+.tv .row{margin-bottom:10px}.tv .row h2{font-size:15px}.tv .rh button{height:30px}.tv .seg{margin-left:12px}.tv .seg button{height:28px;padding:0 11px}
+.tv .tr{gap:10px;padding-top:9px;padding-bottom:9px}.tv .po{border-radius:7px}.tv .po strong{padding:28px 8px 8px}
+.tv .pl,.tv .im{top:5px;font-size:10px;padding:3px 5px;border-radius:4px}.tv .pl{left:5px}.tv .im{right:5px}.tv .bar{height:4px}
+.tv .sub{margin-top:5px;font-size:11.5px}.tv .card:focus .po{outline-width:3px;outline-offset:2px}
+.tv #exp{padding-top:54px}.tv #chips{gap:6px;padding:4px 3px 10px}.tv #chips button{height:30px;padding:0 11px}
+.tv #flt{grid-template-columns:repeat(6,1fr);gap:8px}.tv #flt input,.tv #flt select{height:34px;font-size:13px;padding:0 9px;border-radius:8px}
+.tv #cnt{margin:10px 0 8px;font-size:15px}.tv #cnt button{height:30px;font-size:13px}.tv #grid{gap:12px 10px}
+.tv #box{width:min(600px,100%);grid-template-columns:190px minmax(0,1fr);border-radius:13px}.tv #box .po{min-height:285px}
+.tv #box .in{padding:20px 22px}.tv #box .po~.in{padding-top:44px}.tv #box h2{font-size:25px;margin-bottom:6px}
+.tv .gs{gap:6px;margin-bottom:11px}.tv .gs button{height:30px;padding:0 11px;font-size:12.5px}
+.tv #set input{height:36px;font-size:13px}.tv footer{font-size:11.5px;padding-bottom:24px}
+</style>
 <div id="dlg" role="dialog" aria-modal="true" hidden><div id="box"></div></div>
 <footer><p id="fd"></p><p>Sin clave de TMDB, los pósters son dibujos propios. El puntaje es de IMDb en los de Prime Video, la única que lo informa, y de TMDB en el resto si hay clave. El botón IMDb busca el título ahí. En series, el año es el de la última temporada (en Apple TV y Prime, el de la que guardaste).</p><p id="pr" hidden></p><p id="tm" hidden>Imágenes de TMDB. Esta app usa la API de TMDB, pero TMDB no la respalda ni la certifica.</p></footer>
 <script id="col" type="text/plain">(async()=>{const H=location.hostname,Q=(s,r=document)=>[...r.querySelectorAll(s)],Z=ms=>new Promise(r=>setTimeout(r,ms)),M=new Map();
