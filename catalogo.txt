@@ -398,7 +398,6 @@ n|82054606|Las nuevas desventuras de Cliff Booth|2026||CDT||||||2026-12-23
 n|82068293|Monstruo: La historia de Lizzie Borden|2026|8e|DXKH||||||2026-09-17
 n|82087556|El origen de los Red Hot Chili Peppers: Nuestro hermano Hillel|2026||OU||||||2026-03-20
 n|82132941|Matt Rife: Unwrapped - A Christmas Crowd Work Special|2025||CN||||||2025-12-02
-n|82132977|Carísima|2026|10e|C|AR|||s|2026-05-23|2026-05-20
 n|82147580|Cuestión de confianza|2025||T||||||
 n|82166981|La escalera|2022|mini|DKIV||||||
 n|82716620|A pesar de ti|2025||DMJ||||||
